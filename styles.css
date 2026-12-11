@@ -2042,12 +2042,11 @@ a {
   gap: 6px;
 }
 
-.chat-icon-btn,
+.chat-apikey-btn,
 .chat-close-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -2057,17 +2056,31 @@ a {
   transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
-.chat-icon-btn svg {
-  width: 15px;
-  height: 15px;
+.chat-close-btn {
+  width: 30px;
 }
 
-.chat-icon-btn:hover,
+.chat-apikey-btn {
+  gap: 5px;
+  padding: 0 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chat-apikey-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.chat-apikey-btn:hover,
 .chat-close-btn:hover {
   border-color: var(--border-strong);
 }
 
-.chat-icon-btn.active {
+.chat-apikey-btn.active {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);

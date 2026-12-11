@@ -238,6 +238,7 @@ const translations = {
     'chat.q3': '2FA คืออะไร?',
     'chat.modeDemo': 'โหมดจำลอง (Demo)',
     'chat.modeLive': 'เชื่อมต่อ Gemini AI แล้ว',
+    'chat.apiBtnLabel': 'API Key',
     'chat.settingsBtn': 'ตั้งค่า Google Gemini API Key',
     'chat.apiTitle': 'เชื่อมต่อ Google Gemini API',
     'chat.getApiKey': 'รับ API Key ↗',
@@ -246,15 +247,15 @@ const translations = {
     'chat.modelLabel': 'โมเดล Gemini',
     'chat.saveKey': 'บันทึก Key',
     'chat.clearKey': 'ล้าง Key',
-    'chat.savedMsg': 'บันทึก API Key เรียบร้อย! พร้อมคุยกับ Google Gemini AI แล้วครับ',
+    'chat.savedMsg': 'เชื่อมต่อ Google Gemini AI เรียบร้อยแล้ว พร้อมสนทนาได้เลยครับ!',
     'chat.clearedMsg': 'ล้าง API Key แล้ว — กลับสู่โหมดจำลอง (Demo)',
     'chat.invalidKeyMsg': 'กรุณากรอก Google API Key ให้ถูกต้อง (มักขึ้นต้นด้วย AIza)',
-    'chat.errAuth': 'ไม่สามารถเชื่อมต่อได้: API Key ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน กรุณาตรวจสอบที่ไอคอนฟันเฟือง (⚙️)',
-    'chat.errQuota': 'ใช้งานเกินโควตาที่กำหนด (429) กรุณารอสักครู่หรือเปลี่ยนโมเดลในหน้าตั้งค่า (⚙️)',
-    'chat.errBusy': 'เซิร์ฟเวอร์ Google Gemini กำลังมีผู้ใช้งานหนาแน่นชั่วคราว (503) กรุณาลองส่งใหม่อีกครั้งในอีกสักครู่ หรือเลือกโมเดลอื่นในหน้าตั้งค่า (⚙️)',
+    'chat.errAuth': 'ไม่สามารถเชื่อมต่อได้: API Key ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน กรุณาตรวจสอบที่ปุ่ม API Key ด้านบน',
+    'chat.errQuota': 'ใช้งานเกินโควตาที่กำหนด (429) กรุณารอสักครู่หรือเปลี่ยนโมเดลที่ปุ่ม API Key ด้านบน',
+    'chat.errBusy': 'เซิร์ฟเวอร์ Google Gemini กำลังมีผู้ใช้งานหนาแน่นชั่วคราว (503) กรุณาลองส่งใหม่อีกครั้งในอีกสักครู่ หรือเลือกโมเดลอื่นที่ปุ่ม API Key ด้านบน',
     'chat.errGeneric': 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Gemini API กรุณาตรวจสอบอินเทอร์เน็ตหรือ API Key',
     'chat.welcome':
-      'สวัสดีครับ! ผมคือ CyberShield Assistant ผู้ช่วยด้านความปลอดภัยทางไซเบอร์ คุณสามารถสอบถามได้เลย หรือกดไอคอนฟันเฟือง (⚙️) เพื่อเชื่อมต่อ Google Gemini API Key ของคุณครับ'
+      'สวัสดีครับ! ผมคือ CyberShield Assistant ผู้ช่วยด้านความปลอดภัยทางไซเบอร์ คุณสามารถสอบถามได้เลย หรือกดปุ่ม **API Key** ด้านบนเพื่อเชื่อมต่อ Google Gemini AI ของคุณครับ'
   },
 
   en: {
@@ -486,6 +487,7 @@ const translations = {
     'chat.q3': 'What is 2FA?',
     'chat.modeDemo': 'Demo Mode',
     'chat.modeLive': 'Gemini AI Connected',
+    'chat.apiBtnLabel': 'API Key',
     'chat.settingsBtn': 'Google Gemini API Key Settings',
     'chat.apiTitle': 'Connect Google Gemini API',
     'chat.getApiKey': 'Get API Key ↗',
@@ -494,15 +496,15 @@ const translations = {
     'chat.modelLabel': 'Gemini Model',
     'chat.saveKey': 'Save Key',
     'chat.clearKey': 'Clear Key',
-    'chat.savedMsg': 'API key saved! You are now connected to Google Gemini AI.',
+    'chat.savedMsg': 'Connected to Google Gemini AI! You can start chatting right away.',
     'chat.clearedMsg': 'API key cleared — switched back to Demo Mode.',
     'chat.invalidKeyMsg': 'Please enter a valid Google API key (usually starts with AIza).',
-    'chat.errAuth': 'Authentication failed: API key is invalid or unauthorized. Please check it in Settings (⚙️).',
-    'chat.errQuota': 'Rate limit or quota exceeded (429). Please wait a moment or switch models in Settings (⚙️).',
-    'chat.errBusy': 'Google Gemini servers are temporarily experiencing high demand (503). Please try again shortly or switch to another model in Settings (⚙️).',
+    'chat.errAuth': 'Authentication failed: API key is invalid or unauthorized. Please check it via the API Key button above.',
+    'chat.errQuota': 'Rate limit or quota exceeded (429). Please wait a moment or switch models via the API Key button above.',
+    'chat.errBusy': 'Google Gemini servers are temporarily experiencing high demand (503). Please try again shortly or switch models via the API Key button above.',
     'chat.errGeneric': 'Could not connect to Google Gemini API. Please verify your network or API key.',
     'chat.welcome':
-      'Hello! I am CyberShield Assistant. Ask me anything about cyber security, or click the gear icon (⚙️) above to connect your Google Gemini API key.'
+      'Hello! I am CyberShield Assistant. Ask me anything about cyber security, or click the **API Key** button above to connect your Google Gemini AI.'
   }
 };
 
@@ -1302,7 +1304,7 @@ function applyLanguage(lang) {
   // Update welcome bot message if present
   const welcomeEl = document.querySelector('[data-chat-welcome="true"]');
   if (welcomeEl) {
-    welcomeEl.textContent = t('chat.welcome');
+    welcomeEl.innerHTML = formatSafeChatMarkdown(t('chat.welcome'));
   }
 }
 
@@ -2040,8 +2042,15 @@ async function saveGeminiSettings() {
 
   chatHistory = [];
   apiKeyStatus.classList.remove('err');
-  apiKeyStatus.textContent = t('chat.savedMsg');
+  apiKeyStatus.textContent = '';
   updateChatModeIndicator();
+
+  // Close API Key panel immediately and jump straight back into chat
+  toggleChatSettings(false);
+  appendChatMessage(`${t('chat.savedMsg')} (\`${model}\`)`, 'bot');
+  if (chatInput) chatInput.focus();
+
+  // Refresh available recommended models in background
   fetchAvailableGeminiModels(key);
 }
 
@@ -2197,8 +2206,8 @@ async function sendMessageToAI(message) {
 
   if (q.includes('phish') || q.includes('ลิงก์') || q.includes('link') || q.includes('ปลอม') || q.includes('sms')) {
     return isEn
-      ? '[Demo Mode] To verify a suspicious link: 1) Check the exact root domain carefully for typos. 2) Never enter OTPs or passwords from an urgent SMS/email link. 3) Open the official app or website directly.\n(Tip: Click ⚙️ above to connect Google Gemini AI.)'
-      : '[โหมดจำลอง] วิธีตรวจสอบลิงก์ปลอมเบื้องต้น:\n1) ตรวจชื่อโดเมนหลักให้ละเอียดว่าสะกดผิดหรือไม่\n2) ห้ามกรอกรหัสผ่านหรือ OTP ผ่านลิงก์ที่ส่งมาทาง SMS/อีเมลเร่งด่วน\n3) เข้าใช้งานผ่านแอปหรือพิมพ์เว็บไซต์ทางการด้วยตนเองเสมอครับ\n(กด ⚙️ ด้านบนเพื่อเชื่อมต่อ Google Gemini AI)';
+      ? '[Demo Mode] To verify a suspicious link: 1) Check the exact root domain carefully for typos. 2) Never enter OTPs or passwords from an urgent SMS/email link. 3) Open the official app or website directly.\n(Tip: Click the **API Key** button above to connect Google Gemini AI.)'
+      : '[โหมดจำลอง] วิธีตรวจสอบลิงก์ปลอมเบื้องต้น:\n1) ตรวจชื่อโดเมนหลักให้ละเอียดว่าสะกดผิดหรือไม่\n2) ห้ามกรอกรหัสผ่านหรือ OTP ผ่านลิงก์ที่ส่งมาทาง SMS/อีเมลเร่งด่วน\n3) เข้าใช้งานผ่านแอปหรือพิมพ์เว็บไซต์ทางการด้วยตนเองเสมอครับ\n(กดปุ่ม **API Key** ด้านบนเพื่อเชื่อมต่อ Google Gemini AI)';
   }
 
   if (q.includes('แฮก') || q.includes('hack') || q.includes('1441') || q.includes('โกง') || q.includes('scam')) {
@@ -2220,8 +2229,8 @@ async function sendMessageToAI(message) {
   }
 
   return isEn
-    ? `[Demo Mode] Thanks for asking about "${message}". Click the gear icon (⚙️) in the chat header to paste your Google Gemini API key for live AI responses!`
-    : `[โหมดจำลอง] ขอบคุณสำหรับคำถามเรื่อง "${message}" คุณสามารถกดไอคอนฟันเฟือง (⚙️) ด้านบนหน้าต่างแชทเพื่อใส่ Google Gemini API Key และคุยกับ AI จริงได้ทันทีครับ`;
+    ? `[Demo Mode] Thanks for asking about "${message}". Click the **API Key** button in the chat header to paste your Google Gemini API key for live AI responses!`
+    : `[โหมดจำลอง] ขอบคุณสำหรับคำถามเรื่อง "${message}" คุณสามารถกดปุ่ม **API Key** ด้านบนหน้าต่างแชทเพื่อใส่ Google Gemini API Key และคุยกับ AI จริงได้ทันทีครับ`;
 }
 
 function formatSafeChatMarkdown(text) {
