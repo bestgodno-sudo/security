@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ศูนย์รวมความรู้และแนวทางปฏิบัติเพื่อความมั่นคงปลอดภัยทางไซเบอร์ (Cyber Security) พร้อมเครื่องมือประเมินความปลอดภัยเบื้องต้น" />
+  <title data-i18n="meta.title">CyberShield | ศูนย์ความรู้ความมั่นคงปลอดภัยทางไซเบอร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Prevent flash of wrong theme before CSS loads
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('cybershield_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Background subtle cyber grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="CyberShield Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Cyber<span>Shield</span></span>
+      </a>
+
+      <nav class="nav-links" id="navMenu" aria-label="Main navigation">
+        <a href="#overview" data-i18n="nav.overview">ภาพรวม</a>
+        <a href="#threats" data-i18n="nav.threats">ภัยคุกคาม</a>
+        <a href="#pillars" data-i18n="nav.pillars">หลักการป้องกัน</a>
+        <a href="#tools" data-i18n="nav.tools">เครื่องมือตรวจสอบ</a>
+        <a href="#practices" data-i18n="nav.practices">แนวทางปฏิบัติ</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Language Toggle (TH / EN) -->
+        <button
+          type="button"
+          class="control-btn lang-btn"
+          id="langToggle"
+          aria-label="Switch language"
+          title="TH / EN"
+        >
+          <span class="lang-option" data-lang-badge="th">TH</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-option" data-lang-badge="en">EN</span>
+        </button>
+
+        <!-- Theme Toggle (Light / Dark) -->
+        <button
+          type="button"
+          class="control-btn theme-btn"
+          id="themeToggle"
+          aria-label="Toggle light and dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="themeLabel" data-i18n="theme.dark">โหมดมืด</span>
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">CYBER SECURITY AWARENESS PORTAL</span>
+          </div>
+          <h1 data-i18n="hero.title">ปกป้องโลกดิจิทัลของคุณด้วยความมั่นคงปลอดภัยทางไซเบอร์</h1>
+          <p class="hero-desc" data-i18n="hero.description">
+            เรียนรู้วิธีรับมือกับภัยคุกคามทางไซเบอร์สมัยใหม่ เข้าใจหลักการ Zero Trust และการเข้ารหัสข้อมูล พร้อมเครื่องมือตรวจสอบความปลอดภัยเบื้องต้นสำหรับบุคคลทั่วไปและองค์กร
+          </p>
+          <div class="hero-actions">
+            <a href="#threats" class="btn btn-primary" data-i18n="hero.ctaPrimary">สำรวจภัยคุกคาม</a>
+            <a href="#tools" class="btn btn-outline" data-i18n="hero.ctaSecondary">ทดสอบความปลอดภัย</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="mono">95%</strong>
+              <span data-i18n="hero.stat1">เหตุละเมิดเกิดจากความผิดพลาดของมนุษย์</span>
+            </div>
+            <div class="stat-item">
+              <strong class="mono">2FA</strong>
+              <span data-i18n="hero.stat2">ลดความเสี่ยงบัญชีถูกยึดได้มากกว่า 99%</span>
+            </div>
+            <div class="stat-item">
+              <strong class="mono">24/7</strong>
+              <span data-i18n="hero.stat3">การเฝ้าระวังและอัปเดตแพตช์อย่างต่อเนื่อง</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Security Telemetry Preview">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title mono">shield-monitor --status</span>
+              <span class="terminal-badge mono" data-i18n="terminal.active">ACTIVE</span>
+            </div>
+            <div class="terminal-body mono">
+              <div class="term-line">
+                <span class="term-prompt">$</span>
+                <span data-i18n="terminal.cmd">audit --network --encryption --identity</span>
+              </div>
+              <div class="term-output">
+                <div class="term-row">
+                  <span data-i18n="terminal.firewall">ไฟร์วอลล์ (Firewall)</span>
+                  <span class="tag-ok" data-i18n="terminal.protected">ป้องกันแล้ว</span>
+                </div>
+                <div class="term-row">
+                  <span data-i18n="terminal.tls">การเข้ารหัส TLS 1.3</span>
+                  <span class="tag-ok">AES-256-GCM</span>
+                </div>
+                <div class="term-row">
+                  <span data-i18n="terminal.mfa">ยืนยันตัวตนหลายชั้น (MFA)</span>
+                  <span class="tag-ok" data-i18n="terminal.enabled">เปิดใช้งาน</span>
+                </div>
+                <div class="term-row">
+                  <span data-i18n="terminal.phishing">ตัวกรองฟิชชิง (Anti-Phishing)</span>
+                  <span class="tag-ok" data-i18n="terminal.monitoring">กำลังตรวจจับ</span>
+                </div>
+              </div>
+              <div class="term-footer">
+                <span class="term-metric-label" data-i18n="terminal.posture">ระดับความพร้อมของระบบ</span>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 92%"></div>
+                </div>
+                <span class="term-score">92 / 100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Common Cyber Threats Section (Clickable for Detail Modal) -->
+    <section class="section" id="threats">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="threats.eyebrow">01 // THREAT LANDSCAPE</span>
+          <h2 data-i18n="threats.title">ภัยคุกคามทางไซเบอร์ที่พบบ่อย</h2>
+          <p data-i18n="threats.subtitle">ทำความรู้จักรูปแบบการโจมตีหลักที่ผู้ไม่หวังดีใช้ คลิกที่แต่ละการ์ดเพื่อดูตัวอย่างสถานการณ์จริง สัญญาณเตือน และวิธีรับมือเชิงลึก</p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="info-card threat-card" data-threat-id="t1" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <span class="severity-badge high" data-i18n="threats.severityHigh">ความเสี่ยงสูง</span>
+            </div>
+            <h3 data-i18n="threats.t1.title">ฟิชชิง (Phishing)</h3>
+            <p data-i18n="threats.t1.desc">
+              การปลอมแปลงอีเมล ข้อความ SMS หรือเว็บไซต์ให้ดูน่าเชื่อถือ เพื่อหลอกขโมยรหัสผ่าน รหัส OTP หรือข้อมูลบัตรเครดิต
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t1.tip">ตรวจสอบชื่อโดเมนทุกครั้ง อย่าคลิกลิงก์เร่งด่วน และใช้ Passkey หรือ 2FA</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="info-card threat-card" data-threat-id="t2" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="severity-badge critical" data-i18n="threats.severityCritical">วิกฤต</span>
+            </div>
+            <h3 data-i18n="threats.t2.title">แรนซัมแวร์ (Ransomware)</h3>
+            <p data-i18n="threats.t2.desc">
+              มัลแวร์ที่เข้ารหัสไฟล์และระบบทั้งหมดของเหยื่อ ทำให้ไม่สามารถใช้งานได้ แล้วเรียกร้องค่าไถ่เพื่อแลกกับกุญแจถอดรหัส
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t2.tip">สำรองข้อมูลแบบ 3-2-1 อัปเดตระบบปฏิบัติการสม่ำเสมอ และจำกัดสิทธิ์ผู้ใช้</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="info-card threat-card" data-threat-id="t3" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="severity-badge high" data-i18n="threats.severityHigh">ความเสี่ยงสูง</span>
+            </div>
+            <h3 data-i18n="threats.t3.title">วิศวกรรมสังคม (Social Engineering)</h3>
+            <p data-i18n="threats.t3.desc">
+              การใช้จิตวิทยาหลอกล่อหรือแอบอ้างเป็นเจ้าหน้าที่ ฝ่ายไอที หรือผู้บริหาร เพื่อให้เหยื่อเปิดเผยข้อมูลลับโดยสมัครใจ
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t3.tip">ยืนยันตัวตนผู้ติดต่อผ่านช่องทางทางการแยกต่างหากก่อนส่งข้อมูลทุกครั้ง</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="info-card threat-card" data-threat-id="t4" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <span class="severity-badge medium" data-i18n="threats.severityMedium">ปานกลาง</span>
+            </div>
+            <h3 data-i18n="threats.t4.title">การโจมตีแบบ DDoS</h3>
+            <p data-i18n="threats.t4.desc">
+              การส่งคำขอจำนวนมหาศาลจากเครือข่ายบอตเข้าสู่เซิร์ฟเวอร์เป้าหมายพร้อมกัน จนเว็บไซต์หรือบริการล่มและไม่สามารถให้บริการได้
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t4.tip">ใช้ระบบ CDN, WAF และกำหนด Rate Limiting เพื่อกรองทราฟฟิกผิดปกติ</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="info-card threat-card" data-threat-id="t5" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a10 10 0 1 0 10 10"></path>
+                  <path d="M12 12l8-8"></path>
+                  <path d="M16 4h4v4"></path>
+                </svg>
+              </div>
+              <span class="severity-badge high" data-i18n="threats.severityHigh">ความเสี่ยงสูง</span>
+            </div>
+            <h3 data-i18n="threats.t5.title">การดักจับข้อมูลกลางทาง (MITM)</h3>
+            <p data-i18n="threats.t5.desc">
+              ผู้โจมตีแทรกตัวอยู่ระหว่างผู้ใช้กับเซิร์ฟเวอร์ โดยเฉพาะบน Wi-Fi สาธารณะที่ไม่ปลอดภัย เพื่อดักอ่านหรือแก้ไขข้อมูล
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t5.tip">ใช้งานเว็บไซต์ HTTPS เท่านั้น และเชื่อมต่อผ่าน VPN เมื่อใช้ Wi-Fi สาธารณะ</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="info-card threat-card" data-threat-id="t6" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="severity-badge critical" data-i18n="threats.severityCritical">วิกฤต</span>
+            </div>
+            <h3 data-i18n="threats.t6.title">ช่องโหว่ Zero-Day & Injection</h3>
+            <p data-i18n="threats.t6.desc">
+              การโจมตีช่องโหว่ในซอฟต์แวร์ที่ยังไม่มีแพตช์แก้ไข หรือการแทรกคำสั่งอันตราย เช่น SQL Injection และ XSS เข้าสู่ระบบเว็บ
+            </p>
+            <div class="card-tip">
+              <strong data-i18n="threats.defenseLabel">วิธีป้องกัน:</strong>
+              <span data-i18n="threats.t6.tip">ตรวจสอบและกรองอินพุตเสมอ ทำ Code Audit และอัปเดตไลบรารีอย่างต่อเนื่อง</span>
+            </div>
+            <div class="card-more">
+              <span data-i18n="threats.viewDetails">ดูรายละเอียดเชิงลึก</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Core Pillars: CIA Triad & Zero Trust -->
+    <section class="section section-alt" id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="pillars.eyebrow">02 // CORE ARCHITECTURE</span>
+          <h2 data-i18n="pillars.title">เสาหลักของความมั่นคงปลอดภัย (CIA Triad)</h2>
+          <p data-i18n="pillars.subtitle">รากฐานสำคัญในการออกแบบระบบและนโยบายรักษาความปลอดภัยสารสนเทศระดับสากล</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-letter mono">C</div>
+            <h3 data-i18n="pillars.c.title">การรักษาความลับ (Confidentiality)</h3>
+            <p data-i18n="pillars.c.desc">
+              มั่นใจว่าข้อมูลสำคัญจะสามารถเข้าถึงได้เฉพาะผู้ที่มีสิทธิ์เท่านั้น ผ่านการเข้ารหัสข้อมูล (Encryption) การควบคุมสิทธิ์ (RBAC) และการยืนยันตัวตน
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-letter mono">I</div>
+            <h3 data-i18n="pillars.i.title">ความถูกต้องครบถ้วน (Integrity)</h3>
+            <p data-i18n="pillars.i.desc">
+              ป้องกันไม่ให้ข้อมูลถูกแก้ไข เปลี่ยนแปลง หรือปลอมแปลงโดยไม่ได้รับอนุญาต โดยใช้ค่าแฮช (Hashing) ลายเซ็นดิจิทัล และบันทึกตรวจสอบ (Audit Logs)
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-letter mono">A</div>
+            <h3 data-i18n="pillars.a.title">ความพร้อมใช้งาน (Availability)</h3>
+            <p data-i18n="pillars.a.desc">
+              ทำให้ระบบและข้อมูลพร้อมใช้งานอยู่เสมอเมื่อผู้มีสิทธิ์ต้องการ ผ่านระบบสำรองข้อมูล (Backup) การกระจายโหลด และแผนกู้คืนระบบฉุกเฉิน
+            </p>
+          </div>
+        </div>
+
+        <div class="zerotrust-banner">
+          <div class="zt-content">
+            <span class="mono zt-tag" data-i18n="pillars.ztTag">ZERO TRUST MODEL</span>
+            <h3 data-i18n="pillars.ztTitle">“ไม่ไว้วางใจโดยอัตโนมัติ ตรวจสอบทุกครั้ง” (Never Trust, Always Verify)</h3>
+            <p data-i18n="pillars.ztDesc">
+              แนวคิด Zero Trust ปฏิเสธความเชื่อเดิมว่าทุกอย่างภายในเครือข่ายองค์กรปลอดภัย โดยบังคับให้ตรวจสอบตัวตน อุปกรณ์ และสิทธิ์การเข้าถึงแบบน้อยที่สุด (Least Privilege) ในทุกคำขอ
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Interactive Security Lab Section -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="tools.eyebrow">03 // INTERACTIVE LAB</span>
+          <h2 data-i18n="tools.title">ห้องทดลองและเครื่องมือประเมินความปลอดภัย</h2>
+          <p data-i18n="tools.subtitle">ประมวลผลภายในเบราว์เซอร์ของคุณ 100% ไม่มีการส่งรหัสผ่านหรือข้อมูลส่วนตัวไปยังเซิร์ฟเวอร์ใดๆ</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Tool 1: Password Strength Analyzer -->
+          <div class="tool-card">
+            <div class="tool-head">
+              <h3 data-i18n="tools.pw.title">ตรวจสอบความแข็งแกร่งของรหัสผ่าน</h3>
+              <span class="local-badge mono" data-i18n="tools.localOnly">ประมวลผลในเครื่อง</span>
+            </div>
+            <p class="tool-desc" data-i18n="tools.pw.desc">
+              ทดลองพิมพ์รหัสผ่านตัวอย่างเพื่อวิเคราะห์ความซับซ้อนและดูคำแนะนำในการปรับปรุง
+            </p>
+
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="passwordInput"
+                class="text-input mono"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-placeholder="tools.pw.placeholder"
+                placeholder="พิมพ์รหัสผ่านตัวอย่างที่นี่..."
+                aria-label="Password strength input"
+              />
+              <button type="button" class="toggle-vis-btn" id="togglePwVisibility" data-i18n="tools.pw.show">แสดง</button>
+            </div>
+
+            <div class="strength-meter" aria-live="polite">
+              <div class="strength-bars">
+                <span class="bar" id="bar1"></span>
+                <span class="bar" id="bar2"></span>
+                <span class="bar" id="bar3"></span>
+                <span class="bar" id="bar4"></span>
+              </div>
+              <div class="strength-meta">
+                <span id="strengthText" data-i18n="tools.pw.empty">กรุณากรอกรหัสผ่านเพื่อตรวจสอบ</span>
+                <span id="entropyText" class="mono">0 bits</span>
+              </div>
+            </div>
+
+            <ul class="criteria-list">
+              <li id="crit-len" data-i18n="tools.pw.c1">ความยาวอย่างน้อย 12 ตัวอักษร</li>
+              <li id="crit-upper" data-i18n="tools.pw.c2">มีตัวอักษรพิมพ์ใหญ่ (A-Z)</li>
+              <li id="crit-lower" data-i18n="tools.pw.c3">มีตัวอักษรพิมพ์เล็ก (a-z)</li>
+              <li id="crit-num" data-i18n="tools.pw.c4">มีตัวเลข (0-9)</li>
+              <li id="crit-sym" data-i18n="tools.pw.c5">มีอักขระพิเศษ (!@#$%^&*)</li>
+            </ul>
+          </div>
+
+          <!-- Tool 2: Secure Password Generator -->
+          <div class="tool-card">
+            <div class="tool-head">
+              <h3 data-i18n="tools.gen.title">เครื่องมือสร้างรหัสผ่านปลอดภัย</h3>
+              <span class="local-badge mono" data-i18n="tools.gen.badge">CSPRNG</span>
+            </div>
+            <p class="tool-desc" data-i18n="tools.gen.desc">
+              สุ่มรหัสผ่านแบบเข้ารหัสเชิงปลอดภัยภายในเบราว์เซอร์ เลือกความยาวและชนิดอักขระได้ตามต้องการ
+            </p>
+
+            <div class="gen-output-wrap">
+              <input
+                type="text"
+                id="generatedPassword"
+                class="text-input mono gen-output"
+                readonly
+                aria-label="Generated password"
+              />
+              <button type="button" class="toggle-vis-btn copy-btn" id="copyPasswordBtn" data-i18n="tools.gen.copy">คัดลอก</button>
+            </div>
+
+            <div class="gen-slider-row">
+              <label for="genLength" data-i18n="tools.gen.length">ความยาวรหัสผ่าน</label>
+              <span class="mono gen-length-val" id="genLengthVal">16</span>
+            </div>
+            <input type="range" id="genLength" class="range-slider" min="8" max="32" value="16" />
+
+            <div class="gen-options">
+              <label class="gen-opt">
+                <input type="checkbox" id="optUpper" checked />
+                <span data-i18n="tools.gen.upper">ตัวพิมพ์ใหญ่ (A-Z)</span>
+              </label>
+              <label class="gen-opt">
+                <input type="checkbox" id="optLower" checked />
+                <span data-i18n="tools.gen.lower">ตัวพิมพ์เล็ก (a-z)</span>
+              </label>
+              <label class="gen-opt">
+                <input type="checkbox" id="optNumbers" checked />
+                <span data-i18n="tools.gen.numbers">ตัวเลข (0-9)</span>
+              </label>
+              <label class="gen-opt">
+                <input type="checkbox" id="optSymbols" checked />
+                <span data-i18n="tools.gen.symbols">อักขระพิเศษ (!@#$)</span>
+              </label>
+            </div>
+
+            <div class="gen-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="generateBtn" data-i18n="tools.gen.generate">สุ่มรหัสผ่านใหม่</button>
+              <button type="button" class="btn btn-outline btn-sm" id="testGeneratedBtn" data-i18n="tools.gen.testNow">ส่งไปทดสอบ</button>
+            </div>
+          </div>
+
+          <!-- Tool 3: Personal Security Readiness Checklist -->
+          <div class="tool-card">
+            <div class="tool-head">
+              <h3 data-i18n="tools.check.title">แบบประเมินสุขอนามัยไซเบอร์</h3>
+              <span class="score-pill mono" id="readinessScore">0%</span>
+            </div>
+            <p class="tool-desc" data-i18n="tools.check.desc">
+              เลือกหัวข้อที่คุณปฏิบัติอยู่เป็นประจำเพื่อดูระดับความพร้อมในการป้องกันตัวของคุณ
+            </p>
+
+            <div class="checklist" id="securityChecklist">
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q1">เปิดใช้งานการยืนยันตัวตน 2 ชั้น (2FA / MFA) กับบัญชีสำคัญทั้งหมด</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q2">ใช้รหัสผ่านที่ไม่ซ้ำกันในแต่ละเว็บไซต์ หรือใช้ Password Manager</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q3">อัปเดตระบบปฏิบัติการ เบราว์เซอร์ และแอปพลิเคชันให้เป็นเวอร์ชันล่าสุดเสมอ</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q4">สำรองข้อมูลสำคัญไว้บนคลาวด์หรือไดรฟ์ภายนอกอย่างสม่ำเสมอ</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q5">ตรวจสอบลิงก์และผู้ส่งทุกครั้งก่อนคลิกหรือดาวน์โหลดไฟล์แนบ</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="sec-check" />
+                <span data-i18n="tools.check.q6">หลีกเลี่ยงการทำธุรกรรมการเงินผ่าน Wi-Fi สาธารณะโดยไม่ใช้ VPN</span>
+              </label>
+            </div>
+
+            <div class="readiness-bar-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="readinessBar" style="width: 0%"></div>
+              </div>
+              <p class="readiness-feedback" id="readinessFeedback" data-i18n="tools.check.fbLow">
+                เริ่มต้นติ๊กเลือกข้อที่คุณทำอยู่เพื่อประเมินผล
+              </p>
+            </div>
+          </div>
+
+          <!-- Tool 4: Phishing Simulation Quiz -->
+          <div class="tool-card quiz-card" id="phishingQuizCard">
+            <div class="tool-head">
+              <h3 data-i18n="tools.quiz.title">แบบจำลองทดสอบ Phishing</h3>
+              <span class="score-pill mono" id="quizProgress">1 / 4</span>
+            </div>
+            <p class="tool-desc" data-i18n="tools.quiz.desc">
+              พิจารณาข้อความจำลองต่อไปนี้แล้วทายว่าเป็น "ของจริง" หรือ "มิจฉาชีพ" พร้อมดูจุดสังเกต
+            </p>
+
+            <!-- Active Question View -->
+            <div id="quizBody">
+              <div class="quiz-message-box">
+                <div class="quiz-msg-meta">
+                  <span class="quiz-channel-tag mono" id="quizChannel">SMS</span>
+                  <span class="quiz-sender mono" id="quizSender"></span>
+                </div>
+                <div class="quiz-subject" id="quizSubject"></div>
+                <p class="quiz-content" id="quizContent"></p>
+                <div class="quiz-link-preview mono" id="quizLink"></div>
+              </div>
+
+              <div class="quiz-choices" id="quizChoices">
+                <button type="button" class="btn btn-outline btn-sm quiz-choice-btn" id="btnLegit" data-answer="legit" data-i18n="tools.quiz.legit">ของจริง</button>
+                <button type="button" class="btn btn-outline btn-sm quiz-choice-btn" id="btnPhish" data-answer="phishing" data-i18n="tools.quiz.phishing">มิจฉาชีพ</button>
+              </div>
+
+              <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite">
+                <div class="quiz-feedback-head" id="quizFeedbackTitle"></div>
+                <p class="quiz-feedback-detail" id="quizFeedbackDetail"></p>
+                <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn" data-i18n="tools.quiz.next">ข้อถัดไป</button>
+              </div>
+            </div>
+
+            <!-- Final Summary View -->
+            <div id="quizSummary" class="quiz-summary" hidden>
+              <div class="quiz-final-score mono" id="quizFinalScore">0 / 4</div>
+              <p class="quiz-final-msg" id="quizFinalMsg"></p>
+              <button type="button" class="btn btn-primary btn-sm" id="quizRestartBtn" data-i18n="tools.quiz.restart">เริ่มทำแบบทดสอบใหม่</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Best Practices Section -->
+    <section class="section section-alt" id="practices">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="practices.eyebrow">04 // ACTIONABLE GUIDE</span>
+          <h2 data-i18n="practices.title">แนวทางปฏิบัติที่ดีที่สุด (Best Practices)</h2>
+          <p data-i18n="practices.subtitle">5 นิสัยด้านความปลอดภัยที่ช่วยลดความเสี่ยงทางไซเบอร์ได้จริงในชีวิตประจำวัน</p>
+        </div>
+
+        <div class="practice-list">
+          <div class="practice-item">
+            <span class="practice-num mono">01</span>
+            <div>
+              <h3 data-i18n="practices.p1.title">ใช้ Passphrase หรือ Password Manager</h3>
+              <p data-i18n="practices.p1.desc">ตั้งรหัสผ่านยาว 14 ตัวอักษรขึ้นไป ไม่ใช้ข้อมูลส่วนตัว เช่น วันเกิด และห้ามใช้รหัสผ่านซ้ำกันระหว่างบัญชีธนาคารกับโซเชียลมีเดีย</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-num mono">02</span>
+            <div>
+              <h3 data-i18n="practices.p2.title">เปิดใช้งาน MFA / Passkey ทุกบัญชี</h3>
+              <p data-i18n="practices.p2.desc">เลือกใช้แอป Authenticator หรือ Hardware Security Key แทนการรับรหัสผ่าน SMS เพื่อป้องกันการโจมตีแบบ SIM Swapping</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-num mono">03</span>
+            <div>
+              <h3 data-i18n="practices.p3.title">ยึดหลักการสำรองข้อมูล 3-2-1</h3>
+              <p data-i18n="practices.p3.desc">เก็บข้อมูลไว้ 3 ชุด บนสื่อบันทึกต่างกัน 2 ประเภท และเก็บไว้นอกสถานที่หรือคลาวด์อย่างน้อย 1 ชุด เพื่อรับมือกับแรนซัมแวร์และฮาร์ดแวร์เสีย</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-num mono">04</span>
+            <div>
+              <h3 data-i18n="practices.p4.title">อัปเดตซอฟต์แวร์ทันทีที่มีแพตช์ความปลอดภัย</h3>
+              <p data-i18n="practices.p4.desc">เปิดอัปเดตอัตโนมัติสำหรับ OS, เบราว์เซอร์, เราเตอร์ และอุปกรณ์ IoT เพราะช่องโหว่เก่ามักเป็นเป้าหมายแรกของการโจมตีอัตโนมัติ</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-num mono">05</span>
+            <div>
+              <h3 data-i18n="practices.p5.title">ตรวจสอบสิทธิ์แอปและลดรอยเท้าดิจิทัล</h3>
+              <p data-i18n="practices.p5.desc">เพิกถอนสิทธิ์แอปที่ไม่ใช้งาน ลบบัญชีเก่าที่ไม่จำเป็น และจำกัดการเปิดเผยข้อมูลส่วนตัวในที่สาธารณะ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enhanced Footer with Emergency Contacts & Security References -->
+  <footer class="site-footer" id="emergency">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col footer-brand-col">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="brand-text">Cyber<span>Shield</span></span>
+          </div>
+          <p class="footer-tagline" data-i18n="footer.tagline">ความรู้คือแนวป้องกันด่านแรกในโลกไซเบอร์</p>
+          <p class="footer-about" data-i18n="footer.about">
+            แพลตฟอร์มการเรียนรู้ด้านความมั่นคงปลอดภัยทางไซเบอร์ เพื่อสร้างภูมิคุ้มกันดิจิทัลให้บุคคลทั่วไปและองค์กร
+          </p>
+        </div>
+
+        <!-- Thailand Emergency Hotlines -->
+        <div class="footer-col">
+          <h4 class="footer-heading" data-i18n="footer.emergencyTitle">ช่องทางแจ้งเหตุฉุกเฉินภัยไซเบอร์ (ไทย)</h4>
+          <ul class="hotline-list">
+            <li>
+              <a href="tel:1441" class="hotline-num mono">1441</a>
+              <div>
+                <strong data-i18n="footer.h1.name">ศูนย์ AOC / ตำรวจไซเบอร์ (บช.สอท.)</strong>
+                <span data-i18n="footer.h1.desc">แจ้งเหตุหลอกลวงออนไลน์และอายัดบัญชีม้า ตลอด 24 ชม.</span>
+              </div>
+            </li>
+            <li>
+              <a href="https://www.thaicert.or.th" target="_blank" rel="noopener noreferrer" class="hotline-num mono">ThaiCERT</a>
+              <div>
+                <strong data-i18n="footer.h2.name">ศูนย์ประสานการรักษาความมั่นคงปลอดภัยระบบคอมพิวเตอร์ฯ</strong>
+                <span data-i18n="footer.h2.desc">แจ้งเหตุภัยคุกคามทางไซเบอร์และช่องโหว่ (สกมช. / NCSA)</span>
+              </div>
+            </li>
+            <li>
+              <a href="tel:1212" class="hotline-num mono">1212</a>
+              <div>
+                <strong data-i18n="footer.h3.name">ศูนย์ช่วยเหลือและจัดการปัญหาออนไลน์ (1212 OCC)</strong>
+                <span data-i18n="footer.h3.desc">ปรึกษาปัญหาการซื้อขายออนไลน์และเว็บไซต์ผิดกฎหมาย (ETDA)</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- International Standards & References -->
+        <div class="footer-col">
+          <h4 class="footer-heading" data-i18n="footer.refTitle">แหล่งอ้างอิงมาตรฐานความปลอดภัย</h4>
+          <ul class="ref-list">
+            <li>
+              <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer">
+                <span class="mono ref-badge">NIST</span>
+                <span data-i18n="footer.ref1">NIST Cybersecurity Framework (CSF)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">
+                <span class="mono ref-badge">OWASP</span>
+                <span data-i18n="footer.ref2">OWASP Top 10 Web Application Security Risks</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.ncsa.or.th" target="_blank" rel="noopener noreferrer">
+                <span class="mono ref-badge">NCSA</span>
+                <span data-i18n="footer.ref3">สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cisecurity.org/controls" target="_blank" rel="noopener noreferrer">
+                <span class="mono ref-badge">CIS</span>
+                <span data-i18n="footer.ref4">CIS Critical Security Controls</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="mono footer-note" data-i18n="footer.note">รองรับโหมดขาว-ดำ และ 2 ภาษา (TH / EN)</span>
+        <p data-i18n="footer.copy">© 2026 CyberShield Project. สงวนลิขสิทธิ์เพื่อการศึกษาและการสร้างความตระหนักรู้ด้านไซเบอร์</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Threat Detail Modal -->
+  <div class="modal-backdrop" id="threatModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="severity-badge" id="modalSeverity"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-overview" id="modalOverview"></p>
+
+        <div class="modal-block">
+          <h4 data-i18n="modal.scenarioTitle">ตัวอย่างสถานการณ์จริง</h4>
+          <p id="modalScenario"></p>
+        </div>
+
+        <div class="modal-block">
+          <h4 data-i18n="modal.signsTitle">สัญญาณเตือนที่ควรระวัง</h4>
+          <ul class="modal-list" id="modalSigns"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h4 data-i18n="modal.stepsTitle">ขั้นตอนการรับมือเมื่อตกเป็นเหยื่อ</h4>
+          <ol class="modal-steps" id="modalSteps"></ol>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="tel:1441" class="modal-hotline mono" data-i18n="modal.hotline">แจ้งเหตุฉุกเฉิน: 1441</a>
+        <button type="button" class="btn btn-primary btn-sm" id="modalCloseFooterBtn" data-i18n="modal.close">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CyberShield Assistant Chatbot Widget -->
+  <div class="chatbot-root" id="chatbotRoot">
+    <!-- Chat Window -->
+    <section class="chat-window" id="chatWindow" aria-label="CyberShield Assistant" hidden>
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <span class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </span>
+          <div>
+            <h3 data-i18n="chat.title">CyberShield Assistant</h3>
+            <span class="chat-status">
+              <span class="status-dot"></span>
+              <span data-i18n="chat.subtitle">ผู้ช่วยด้านความปลอดภัยทางไซเบอร์</span>
+            </span>
+          </div>
+        </div>
+        <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="chat-quick-prompts" id="chatQuickPrompts">
+        <button type="button" class="quick-chip" data-quick-key="chat.q1" data-i18n="chat.q1">วิธีเช็กลิงก์ปลอม?</button>
+        <button type="button" class="quick-chip" data-quick-key="chat.q2" data-i18n="chat.q2">โดนแฮกทำอย่างไร?</button>
+        <button type="button" class="quick-chip" data-quick-key="chat.q3" data-i18n="chat.q3">2FA คืออะไร?</button>
+      </div>
+
+      <div class="chat-typing" id="chatTyping" hidden>
+        <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span data-i18n="chat.typing">CyberShield Assistant กำลังพิมพ์...</span>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          class="chat-input"
+          autocomplete="off"
+          data-i18n-placeholder="chat.placeholder"
+          placeholder="พิมพ์คำถามด้าน Cyber Security..."
+          aria-label="Chat message input"
+        />
+        <button type="submit" class="chat-send-btn" id="chatSendBtn" data-i18n="chat.send">ส่ง</button>
+      </form>
+    </section>
+
+    <!-- Floating Toggle Button -->
+    <button
+      type="button"
+      class="chat-fab"
+      id="chatFab"
+      aria-label="Open CyberShield Assistant"
+      aria-expanded="false"
+      aria-controls="chatWindow"
+    >
+      <svg class="fab-icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-fab-label" data-i18n="chat.fab">ผู้ช่วย AI</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
