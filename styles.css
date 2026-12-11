@@ -2029,9 +2029,24 @@ a {
   width: 6px;
   height: 6px;
   box-shadow: none;
+  background: var(--text-muted);
 }
 
+.chat-status .status-dot.connected {
+  background: var(--accent);
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-icon-btn,
 .chat-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 30px;
   height: 30px;
   border-radius: 8px;
@@ -2039,10 +2054,143 @@ a {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
+.chat-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.chat-icon-btn:hover,
 .chat-close-btn:hover {
   border-color: var(--border-strong);
+}
+
+.chat-icon-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Google Gemini API Settings Panel */
+.chat-settings-panel {
+  padding: 14px 16px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.18s ease;
+}
+
+.chat-settings-panel[hidden] {
+  display: none;
+}
+
+.chat-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.api-help-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.api-help-link:hover {
+  text-decoration: underline;
+}
+
+.chat-settings-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.chat-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.chat-key-row {
+  display: flex;
+  gap: 6px;
+}
+
+.chat-key-row .chat-input {
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+.chat-mini-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chat-mini-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.chat-select {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.chat-select:focus {
+  border-color: var(--accent);
+}
+
+.chat-settings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chat-settings-actions .btn {
+  flex: 1;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+.chat-settings-status {
+  font-size: 0.75rem;
+  color: var(--accent);
+  min-height: 1.1em;
+}
+
+.chat-settings-status.err {
+  color: var(--sev-critical-fg);
+}
+
+.chat-msg.error {
+  align-self: flex-start;
+  background: var(--err-bg);
+  border: 1px solid var(--err-border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
 }
 
 .chat-messages {

@@ -236,8 +236,24 @@ const translations = {
     'chat.q1': 'วิธีเช็กลิงก์ปลอม?',
     'chat.q2': 'โดนแฮกทำอย่างไร?',
     'chat.q3': '2FA คืออะไร?',
+    'chat.modeDemo': 'โหมดจำลอง (Demo)',
+    'chat.modeLive': 'เชื่อมต่อ Gemini AI แล้ว',
+    'chat.settingsBtn': 'ตั้งค่า Google Gemini API Key',
+    'chat.apiTitle': 'เชื่อมต่อ Google Gemini API',
+    'chat.getApiKey': 'รับ API Key ↗',
+    'chat.apiNote': 'API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (localStorage) ไม่มีการบันทึกลงในโค้ดหรือ GitHub',
+    'chat.apiKeyLabel': 'Google API Key',
+    'chat.modelLabel': 'โมเดล Gemini',
+    'chat.saveKey': 'บันทึก Key',
+    'chat.clearKey': 'ล้าง Key',
+    'chat.savedMsg': 'บันทึก API Key เรียบร้อย! พร้อมคุยกับ Google Gemini AI แล้วครับ',
+    'chat.clearedMsg': 'ล้าง API Key แล้ว — กลับสู่โหมดจำลอง (Demo)',
+    'chat.invalidKeyMsg': 'กรุณากรอก Google API Key ให้ถูกต้อง (มักขึ้นต้นด้วย AIza)',
+    'chat.errAuth': 'ไม่สามารถเชื่อมต่อได้: API Key ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน กรุณาตรวจสอบที่ไอคอนฟันเฟือง (⚙️)',
+    'chat.errQuota': 'ใช้งานเกินโควตาที่กำหนด (429) กรุณารอสักครู่หรือเปลี่ยนโมเดลในหน้าตั้งค่า (⚙️)',
+    'chat.errGeneric': 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Gemini API กรุณาตรวจสอบอินเทอร์เน็ตหรือ API Key',
     'chat.welcome':
-      'สวัสดีครับ! ผมคือ CyberShield Assistant ผู้ช่วยด้านความปลอดภัยทางไซเบอร์ คุณสามารถสอบถามเรื่องฟิชชิง รหัสผ่าน 2FA หรือแนวทางรับมือเหตุฉุกเฉินได้เลยครับ'
+      'สวัสดีครับ! ผมคือ CyberShield Assistant ผู้ช่วยด้านความปลอดภัยทางไซเบอร์ คุณสามารถสอบถามได้เลย หรือกดไอคอนฟันเฟือง (⚙️) เพื่อเชื่อมต่อ Google Gemini API Key ของคุณครับ'
   },
 
   en: {
@@ -467,8 +483,24 @@ const translations = {
     'chat.q1': 'How to spot fake links?',
     'chat.q2': 'What if I got hacked?',
     'chat.q3': 'What is 2FA?',
+    'chat.modeDemo': 'Demo Mode',
+    'chat.modeLive': 'Gemini AI Connected',
+    'chat.settingsBtn': 'Google Gemini API Key Settings',
+    'chat.apiTitle': 'Connect Google Gemini API',
+    'chat.getApiKey': 'Get API Key ↗',
+    'chat.apiNote': 'Your API key is stored locally in your browser (localStorage) only and never saved to code or GitHub.',
+    'chat.apiKeyLabel': 'Google API Key',
+    'chat.modelLabel': 'Gemini Model',
+    'chat.saveKey': 'Save Key',
+    'chat.clearKey': 'Clear Key',
+    'chat.savedMsg': 'API key saved! You are now connected to Google Gemini AI.',
+    'chat.clearedMsg': 'API key cleared — switched back to Demo Mode.',
+    'chat.invalidKeyMsg': 'Please enter a valid Google API key (usually starts with AIza).',
+    'chat.errAuth': 'Authentication failed: API key is invalid or unauthorized. Please check it in Settings (⚙️).',
+    'chat.errQuota': 'Rate limit or quota exceeded (429). Please wait a moment or switch models in Settings (⚙️).',
+    'chat.errGeneric': 'Could not connect to Google Gemini API. Please verify your network or API key.',
     'chat.welcome':
-      'Hello! I am CyberShield Assistant. Ask me anything about phishing, strong passwords, 2FA, or incident response.'
+      'Hello! I am CyberShield Assistant. Ask me anything about cyber security, or click the gear icon (⚙️) above to connect your Google Gemini API key.'
   }
 };
 
@@ -1101,8 +1133,12 @@ const knowledgeExamQuestions = [
 const STORAGE_KEYS = {
   theme: 'cybershield_theme',
   lang: 'cybershield_lang',
-  fontSize: 'cybershield_font_size'
+  fontSize: 'cybershield_font_size',
+  geminiKey: 'cybershield_gemini_api_key',
+  geminiModel: 'cybershield_gemini_model'
 };
+
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 
 const FONT_SIZE_MIN = 85;
 const FONT_SIZE_MAX = 125;
@@ -1227,6 +1263,12 @@ function applyLanguage(lang) {
     el.setAttribute('placeholder', t(key));
   });
 
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    el.setAttribute('title', t(key));
+    el.setAttribute('aria-label', t(key));
+  });
+
   document.querySelectorAll('[data-lang-badge]').forEach((badge) => {
     badge.classList.toggle('active', badge.getAttribute('data-lang-badge') === currentLang);
   });
@@ -1234,6 +1276,8 @@ function applyLanguage(lang) {
   updateThemeLabel();
   updateFontSizeControls();
   updatePasswordVisibilityLabel();
+  updateApiKeyVisibilityLabel();
+  updateChatModeIndicator();
   evaluatePassword();
   updateReadinessScore();
   renderQuiz();
@@ -1840,71 +1884,236 @@ function restartExam() {
 
 /* =========================================
    CyberShield Assistant Chatbot
-   Dedicated API-ready function: sendMessageToAI(message)
+   Google Gemini API (Client-side BYOK via localStorage)
+   + Offline Placeholder Fallback
    ========================================= */
 const chatFab = document.getElementById('chatFab');
 const chatWindow = document.getElementById('chatWindow');
 const chatCloseBtn = document.getElementById('chatCloseBtn');
+const chatSettingsBtn = document.getElementById('chatSettingsBtn');
+const chatSettingsPanel = document.getElementById('chatSettingsPanel');
+const chatStatusDot = document.getElementById('chatStatusDot');
+const chatModeLabel = document.getElementById('chatModeLabel');
+const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+const toggleApiKeyBtn = document.getElementById('toggleApiKeyBtn');
+const geminiModelSelect = document.getElementById('geminiModelSelect');
+const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+const apiKeyStatus = document.getElementById('apiKeyStatus');
 const chatMessages = document.getElementById('chatMessages');
 const chatTyping = document.getElementById('chatTyping');
 const chatForm = document.getElementById('chatForm');
 const chatInput = document.getElementById('chatInput');
 const chatSendBtn = document.getElementById('chatSendBtn');
 
+let chatHistory = [];
+
+function getStoredGeminiKey() {
+  try {
+    return (localStorage.getItem(STORAGE_KEYS.geminiKey) || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+function getStoredGeminiModel() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.geminiModel) || DEFAULT_GEMINI_MODEL;
+  } catch (e) {
+    return DEFAULT_GEMINI_MODEL;
+  }
+}
+
+function updateChatModeIndicator() {
+  const hasKey = Boolean(getStoredGeminiKey());
+  if (chatStatusDot) chatStatusDot.classList.toggle('connected', hasKey);
+  if (chatModeLabel) {
+    chatModeLabel.textContent = hasKey ? t('chat.modeLive') : t('chat.modeDemo');
+  }
+}
+
+function updateApiKeyVisibilityLabel() {
+  if (!geminiApiKeyInput || !toggleApiKeyBtn) return;
+  const isHidden = geminiApiKeyInput.type === 'password';
+  toggleApiKeyBtn.textContent = isHidden ? t('tools.pw.show') : t('tools.pw.hide');
+}
+
+function toggleChatSettings(forceState) {
+  if (!chatSettingsPanel || !chatSettingsBtn) return;
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : chatSettingsPanel.hidden;
+  chatSettingsPanel.hidden = !shouldOpen;
+  chatSettingsBtn.classList.toggle('active', shouldOpen);
+  chatSettingsBtn.setAttribute('aria-expanded', String(shouldOpen));
+
+  if (shouldOpen) {
+    if (geminiApiKeyInput) geminiApiKeyInput.value = getStoredGeminiKey();
+    if (geminiModelSelect) geminiModelSelect.value = getStoredGeminiModel();
+    if (apiKeyStatus) {
+      apiKeyStatus.textContent = '';
+      apiKeyStatus.classList.remove('err');
+    }
+  }
+}
+
+function saveGeminiSettings() {
+  if (!geminiApiKeyInput || !apiKeyStatus) return;
+  const key = geminiApiKeyInput.value.trim();
+  const model = geminiModelSelect ? geminiModelSelect.value : DEFAULT_GEMINI_MODEL;
+
+  if (!key || key.length < 20) {
+    apiKeyStatus.textContent = t('chat.invalidKeyMsg');
+    apiKeyStatus.classList.add('err');
+    return;
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEYS.geminiKey, key);
+    localStorage.setItem(STORAGE_KEYS.geminiModel, model);
+  } catch (e) {}
+
+  chatHistory = [];
+  apiKeyStatus.classList.remove('err');
+  apiKeyStatus.textContent = t('chat.savedMsg');
+  updateChatModeIndicator();
+}
+
+function clearGeminiSettings() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.geminiKey);
+    localStorage.removeItem(STORAGE_KEYS.geminiModel);
+  } catch (e) {}
+
+  chatHistory = [];
+  if (geminiApiKeyInput) geminiApiKeyInput.value = '';
+  if (geminiModelSelect) geminiModelSelect.value = DEFAULT_GEMINI_MODEL;
+  if (apiKeyStatus) {
+    apiKeyStatus.classList.remove('err');
+    apiKeyStatus.textContent = t('chat.clearedMsg');
+  }
+  updateChatModeIndicator();
+}
+
 /**
- * Sends a user message to the AI backend and resolves with the assistant's reply text.
- * Replace the placeholder block below with a real fetch() call to your AI API endpoint
- * when integrating an LLM provider (e.g., Gemini / OpenAI / backend proxy).
+ * Sends a user message to Google Gemini API (when a user-supplied API key is saved in localStorage),
+ * or falls back to local placeholder responses in Demo Mode.
  *
  * @param {string} message - The user's input message.
  * @returns {Promise<string>} - The assistant's reply text.
  */
 async function sendMessageToAI(message) {
-  /*
-  // --- Example future API integration ---
-  const response = await fetch('/api/cybershield-chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, lang: currentLang })
-  });
-  if (!response.ok) throw new Error('API request failed');
-  const data = await response.json();
-  return data.reply;
-  */
+  const apiKey = getStoredGeminiKey();
+  const model = getStoredGeminiModel();
 
-  // Temporary placeholder response with simulated network/thinking delay
-  await new Promise((resolve) => setTimeout(resolve, 850));
+  if (apiKey) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const systemPrompt =
+      currentLang === 'en'
+        ? 'You are CyberShield Assistant, a concise, friendly, and practical Cyber Security educator and defender. Answer clearly in English (or match the user language if they ask in Thai). Give actionable defensive advice on phishing, ransomware, passwords, 2FA, Zero Trust, and incident response. Mention Thailand emergency hotlines (1441 AOC Cyber Police, ThaiCERT, 1212 OCC) when relevant to victims in Thailand. Never provide instructions for illegal hacking or exploiting targets.'
+        : 'คุณคือ CyberShield Assistant ผู้ช่วยด้านความมั่นคงปลอดภัยทางไซเบอร์ที่เป็นมิตร กระชับ และเข้าใจง่าย ตอบเป็นภาษาไทย (หรือตามภาษาที่ผู้ใช้ถาม) ให้คำแนะนำเชิงป้องกันที่ทำตามได้จริงเกี่ยวกับฟิชชิง แรนซัมแวร์ รหัสผ่าน 2FA Zero Trust และการรับมือเหตุฉุกเฉิน โดยสามารถแนะนำสายด่วนไทย เช่น 1441 (ศูนย์ AOC/ตำรวจไซเบอร์), ThaiCERT และ 1212 OCC เมื่อเกี่ยวข้อง ห้ามให้วิธีการแฮกหรือโจมตีระบบผู้อื่นโดยเด็ดขาด';
+
+    const contents = [
+      ...chatHistory.slice(-10),
+      { role: 'user', parts: [{ text: message }] }
+    ];
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 700
+        }
+      })
+    });
+
+    if (!response.ok) {
+      let errDetail = '';
+      try {
+        const errJson = await response.json();
+        errDetail = errJson && errJson.error && errJson.error.message ? errJson.error.message : '';
+      } catch (e) {}
+
+      if (response.status === 400 || response.status === 401 || response.status === 403) {
+        const err = new Error('AUTH_ERROR');
+        err.detail = errDetail;
+        throw err;
+      }
+      if (response.status === 429) {
+        const err = new Error('QUOTA_ERROR');
+        err.detail = errDetail;
+        throw err;
+      }
+      const err = new Error('API_ERROR');
+      err.detail = errDetail || `HTTP ${response.status}`;
+      throw err;
+    }
+
+    const data = await response.json();
+    const parts =
+      data &&
+      data.candidates &&
+      data.candidates[0] &&
+      data.candidates[0].content &&
+      data.candidates[0].content.parts;
+
+    const replyText = Array.isArray(parts)
+      ? parts.map((p) => p.text || '').join('').trim()
+      : '';
+
+    if (!replyText) {
+      throw new Error('EMPTY_REPLY');
+    }
+
+    chatHistory.push({ role: 'user', parts: [{ text: message }] });
+    chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+    if (chatHistory.length > 12) {
+      chatHistory = chatHistory.slice(-12);
+    }
+
+    return replyText;
+  }
+
+  // Fallback Demo Mode (when no Google Gemini API key is configured)
+  await new Promise((resolve) => setTimeout(resolve, 800));
 
   const q = message.toLowerCase();
   const isEn = currentLang === 'en';
 
   if (q.includes('phish') || q.includes('ลิงก์') || q.includes('link') || q.includes('ปลอม') || q.includes('sms')) {
     return isEn
-      ? '[Placeholder AI] To verify a suspicious link: 1) Check the exact root domain carefully for typos. 2) Never enter OTPs or passwords from an urgent SMS/email link. 3) Navigate directly to the official app or website instead.'
-      : '[ข้อความจำลอง AI] วิธีตรวจสอบลิงก์ปลอมเบื้องต้น:\n1) ตรวจชื่อโดเมนหลักให้ละเอียดว่าสะกดผิดหรือไม่\n2) ห้ามกรอกรหัสผ่านหรือ OTP ผ่านลิงก์ที่ส่งมาทาง SMS/อีเมลเร่งด่วน\n3) เข้าใช้งานผ่านแอปหรือพิมพ์เว็บไซต์ทางการด้วยตนเองเสมอครับ';
+      ? '[Demo Mode] To verify a suspicious link: 1) Check the exact root domain carefully for typos. 2) Never enter OTPs or passwords from an urgent SMS/email link. 3) Open the official app or website directly.\n(Tip: Click ⚙️ above to connect Google Gemini AI.)'
+      : '[โหมดจำลอง] วิธีตรวจสอบลิงก์ปลอมเบื้องต้น:\n1) ตรวจชื่อโดเมนหลักให้ละเอียดว่าสะกดผิดหรือไม่\n2) ห้ามกรอกรหัสผ่านหรือ OTP ผ่านลิงก์ที่ส่งมาทาง SMS/อีเมลเร่งด่วน\n3) เข้าใช้งานผ่านแอปหรือพิมพ์เว็บไซต์ทางการด้วยตนเองเสมอครับ\n(กด ⚙️ ด้านบนเพื่อเชื่อมต่อ Google Gemini AI)';
   }
 
   if (q.includes('แฮก') || q.includes('hack') || q.includes('1441') || q.includes('โกง') || q.includes('scam')) {
     return isEn
-      ? '[Placeholder AI] If you suspect an account compromise: 1) Disconnect suspicious devices and change passwords immediately. 2) Revoke all active sessions and enable 2FA. 3) For financial scams in Thailand, call hotline 1441 (AOC / Cyber Police) 24/7.'
-      : '[ข้อความจำลอง AI] หากสงสัยว่าโดนแฮกหรือถูกหลอกลวง:\n1) รีบเปลี่ยนรหัสผ่านและกดออกจากระบบทุกอุปกรณ์ทันที\n2) เปิดยืนยันตัวตน 2 ชั้น (2FA)\n3) หากเกิดความเสียหายทางการเงิน โทรสายด่วนศูนย์ AOC ตำรวจไซเบอร์ 1441 ได้ตลอด 24 ชม. ครับ';
+      ? '[Demo Mode] If you suspect an account compromise: 1) Disconnect suspicious devices and change passwords immediately. 2) Revoke all active sessions and enable 2FA. 3) For scams in Thailand, call hotline 1441 (AOC / Cyber Police) 24/7.'
+      : '[โหมดจำลอง] หากสงสัยว่าโดนแฮกหรือถูกหลอกลวง:\n1) รีบเปลี่ยนรหัสผ่านและกดออกจากระบบทุกอุปกรณ์ทันที\n2) เปิดยืนยันตัวตน 2 ชั้น (2FA)\n3) หากเกิดความเสียหายทางการเงิน โทรสายด่วนศูนย์ AOC ตำรวจไซเบอร์ 1441 ได้ตลอด 24 ชม. ครับ';
   }
 
   if (q.includes('2fa') || q.includes('mfa') || q.includes('otp') || q.includes('passkey')) {
     return isEn
-      ? '[Placeholder AI] 2FA / MFA adds a second verification step beyond your password—such as an Authenticator app or Passkey. Even if someone steals your password, they cannot log in without that second factor.'
-      : '[ข้อความจำลอง AI] 2FA / MFA คือการยืนยันตัวตน 2 ชั้นขึ้นไป เช่น รหัสผ่าน + แอป Authenticator หรือ Passkey ช่วยป้องกันไม่ให้ผู้อื่นเข้าบัญชีได้แม้รหัสผ่านจะรั่วไหลครับ';
+      ? '[Demo Mode] 2FA / MFA adds a second verification step beyond your password—such as an Authenticator app or Passkey. Even if someone steals your password, they cannot log in without that second factor.'
+      : '[โหมดจำลอง] 2FA / MFA คือการยืนยันตัวตน 2 ชั้นขึ้นไป เช่น รหัสผ่าน + แอป Authenticator หรือ Passkey ช่วยป้องกันไม่ให้ผู้อื่นเข้าบัญชีได้แม้รหัสผ่านจะรั่วไหลครับ';
   }
 
   if (q.includes('password') || q.includes('รหัสผ่าน')) {
     return isEn
-      ? '[Placeholder AI] A strong password should be at least 12–16 characters long, unique for every website, and stored in a reputable Password Manager. You can try the Password Generator in Section 03!'
-      : '[ข้อความจำลอง AI] รหัสผ่านที่ปลอดภัยควรยาวอย่างน้อย 12–16 ตัวอักษร ไม่ซ้ำกันในแต่ละเว็บ และแนะนำให้ใช้ Password Manager คุณสามารถลองสุ่มรหัสผ่านได้ที่ส่วนที่ 03 บนหน้าเว็บนี้เลยครับ';
+      ? '[Demo Mode] A strong password should be at least 12–16 characters long, unique for every website, and stored in a Password Manager. Try our Password Generator in Section 03!'
+      : '[โหมดจำลอง] รหัสผ่านที่ปลอดภัยควรยาวอย่างน้อย 12–16 ตัวอักษร ไม่ซ้ำกันในแต่ละเว็บ และแนะนำให้ใช้ Password Manager คุณสามารถลองสุ่มรหัสผ่านได้ที่ส่วนที่ 03 บนหน้าเว็บนี้เลยครับ';
   }
 
   return isEn
-    ? `[Placeholder AI] Thanks for your question about "${message}". CyberShield Assistant is currently in demo mode and ready to connect to a live AI API via sendMessageToAI(). Meanwhile, feel free to explore our Threat Cards or Security Lab!`
-    : `[ข้อความจำลอง AI] ขอบคุณสำหรับคำถามเรื่อง "${message}" ขณะนี้ CyberShield Assistant ทำงานในโหมดจำลอง (Placeholder) และพร้อมเชื่อมต่อ API ผ่านฟังก์ชัน sendMessageToAI() ในอนาคตครับ ระหว่างนี้คุณสามารถลองใช้เครื่องมือทดสอบในส่วนที่ 03 ได้เลย!`;
+    ? `[Demo Mode] Thanks for asking about "${message}". Click the gear icon (⚙️) in the chat header to paste your Google Gemini API key for live AI responses!`
+    : `[โหมดจำลอง] ขอบคุณสำหรับคำถามเรื่อง "${message}" คุณสามารถกดไอคอนฟันเฟือง (⚙️) ด้านบนหน้าต่างแชทเพื่อใส่ Google Gemini API Key และคุยกับ AI จริงได้ทันทีครับ`;
 }
 
 function appendChatMessage(text, sender, isWelcome = false) {
@@ -1949,12 +2158,15 @@ async function handleChatSubmit(rawMessage) {
     const reply = await sendMessageToAI(text);
     appendChatMessage(reply, 'bot');
   } catch (err) {
-    appendChatMessage(
-      currentLang === 'en'
-        ? 'Sorry, I could not process your request right now.'
-        : 'ขออภัย ไม่สามารถประมวลผลคำขอได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง',
-      'bot'
-    );
+    let errMsg = t('chat.errGeneric');
+    if (err && err.message === 'AUTH_ERROR') {
+      errMsg = t('chat.errAuth');
+    } else if (err && err.message === 'QUOTA_ERROR') {
+      errMsg = t('chat.errQuota');
+    } else if (err && err.detail) {
+      errMsg = `${t('chat.errGeneric')} (${err.detail})`;
+    }
+    appendChatMessage(errMsg, 'error');
   } finally {
     if (chatTyping) chatTyping.hidden = true;
     if (chatSendBtn) chatSendBtn.disabled = false;
@@ -2100,6 +2312,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // Chatbot events
   if (chatFab) chatFab.addEventListener('click', () => toggleChatWindow());
   if (chatCloseBtn) chatCloseBtn.addEventListener('click', () => toggleChatWindow(false));
+  if (chatSettingsBtn) chatSettingsBtn.addEventListener('click', () => toggleChatSettings());
+  if (saveApiKeyBtn) saveApiKeyBtn.addEventListener('click', saveGeminiSettings);
+  if (clearApiKeyBtn) clearApiKeyBtn.addEventListener('click', clearGeminiSettings);
+  if (toggleApiKeyBtn && geminiApiKeyInput) {
+    toggleApiKeyBtn.addEventListener('click', () => {
+      geminiApiKeyInput.type = geminiApiKeyInput.type === 'password' ? 'text' : 'password';
+      updateApiKeyVisibilityLabel();
+    });
+  }
+  if (geminiModelSelect) {
+    geminiModelSelect.addEventListener('change', () => {
+      if (getStoredGeminiKey()) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.geminiModel, geminiModelSelect.value);
+        } catch (e) {}
+      }
+    });
+  }
   if (chatForm && chatInput) {
     chatForm.addEventListener('submit', (e) => {
       e.preventDefault();

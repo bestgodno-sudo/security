@@ -861,12 +861,66 @@
           <div>
             <h3 data-i18n="chat.title">CyberShield Assistant</h3>
             <span class="chat-status">
-              <span class="status-dot"></span>
-              <span data-i18n="chat.subtitle">ผู้ช่วยด้านความปลอดภัยทางไซเบอร์</span>
+              <span class="status-dot" id="chatStatusDot"></span>
+              <span id="chatModeLabel" data-i18n="chat.modeDemo">โหมดจำลอง (Demo)</span>
             </span>
           </div>
         </div>
-        <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">✕</button>
+        <div class="chat-header-actions">
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chatSettingsBtn"
+            aria-label="API Key Settings"
+            aria-expanded="false"
+            aria-controls="chatSettingsPanel"
+            data-i18n-title="chat.settingsBtn"
+            title="ตั้งค่า Google Gemini API Key"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">✕</button>
+        </div>
+      </div>
+
+      <!-- Google Gemini API Key Settings Panel (Stored Locally Only) -->
+      <div class="chat-settings-panel" id="chatSettingsPanel" hidden>
+        <div class="chat-settings-head">
+          <strong data-i18n="chat.apiTitle">เชื่อมต่อ Google Gemini API</strong>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="api-help-link" data-i18n="chat.getApiKey">รับ API Key ↗</a>
+        </div>
+        <p class="chat-settings-note" data-i18n="chat.apiNote">
+          API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (localStorage) ไม่มีการบันทึกลงในโค้ดหรือ GitHub
+        </p>
+
+        <label class="chat-field-label" for="geminiApiKeyInput" data-i18n="chat.apiKeyLabel">Google API Key</label>
+        <div class="chat-key-row">
+          <input
+            type="password"
+            id="geminiApiKeyInput"
+            class="chat-input mono"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="AIza..."
+          />
+          <button type="button" class="chat-mini-btn" id="toggleApiKeyBtn" data-i18n="tools.pw.show">แสดง</button>
+        </div>
+
+        <label class="chat-field-label" for="geminiModelSelect" data-i18n="chat.modelLabel">โมเดล Gemini</label>
+        <select id="geminiModelSelect" class="chat-select mono">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fast)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (Advanced)</option>
+        </select>
+
+        <div class="chat-settings-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="saveApiKeyBtn" data-i18n="chat.saveKey">บันทึก Key</button>
+          <button type="button" class="btn btn-outline btn-sm" id="clearApiKeyBtn" data-i18n="chat.clearKey">ล้าง Key</button>
+        </div>
+        <p class="chat-settings-status" id="apiKeyStatus" aria-live="polite"></p>
       </div>
 
       <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
