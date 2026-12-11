@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Prevent flash of wrong theme before CSS loads
+    // Prevent flash of wrong theme or font size before CSS loads
     (function () {
       try {
         var savedTheme = localStorage.getItem('cybershield_theme');
@@ -18,6 +18,10 @@
           document.documentElement.setAttribute('data-theme', savedTheme);
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
           document.documentElement.setAttribute('data-theme', 'light');
+        }
+        var savedFont = parseInt(localStorage.getItem('cybershield_font_size'), 10);
+        if (!isNaN(savedFont) && savedFont >= 85 && savedFont <= 125) {
+          document.documentElement.style.fontSize = savedFont + '%';
         }
       } catch (e) {}
     })();
@@ -50,6 +54,31 @@
       </nav>
 
       <div class="nav-controls">
+        <!-- Font Size Control (A- / A / A+) -->
+        <div class="font-size-control" role="group" id="fontSizeGroup" aria-label="ปรับขนาดตัวอักษร">
+          <button
+            type="button"
+            class="font-btn"
+            id="fontDecreaseBtn"
+            data-tooltip="ลดขนาดตัวอักษร"
+            aria-label="ลดขนาดตัวอักษร"
+          >A-</button>
+          <button
+            type="button"
+            class="font-btn font-btn-reset"
+            id="fontResetBtn"
+            data-tooltip="รีเซ็ตขนาดปกติ (100%)"
+            aria-label="รีเซ็ตขนาดปกติ (100%)"
+          >A</button>
+          <button
+            type="button"
+            class="font-btn"
+            id="fontIncreaseBtn"
+            data-tooltip="เพิ่มขนาดตัวอักษร"
+            aria-label="เพิ่มขนาดตัวอักษร"
+          >A+</button>
+        </div>
+
         <!-- Language Toggle (TH / EN) -->
         <button
           type="button"

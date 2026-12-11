@@ -20,6 +20,11 @@ const translations = {
 
     'theme.dark': 'โหมดมืด',
     'theme.light': 'โหมดสว่าง',
+    'font.groupLabel': 'ปรับขนาดตัวอักษร',
+    'font.decrease': 'ลดขนาดตัวอักษร',
+    'font.reset': 'รีเซ็ตขนาดปกติ 100%',
+    'font.increase': 'เพิ่มขนาดตัวอักษร',
+    'font.current': 'ปัจจุบัน',
 
     'hero.badge': 'ศูนย์ความรู้ความมั่นคงปลอดภัยทางไซเบอร์',
     'hero.title': 'ปกป้องโลกดิจิทัลของคุณด้วยความมั่นคงปลอดภัยทางไซเบอร์',
@@ -246,6 +251,11 @@ const translations = {
 
     'theme.dark': 'Dark',
     'theme.light': 'Light',
+    'font.groupLabel': 'Adjust font size',
+    'font.decrease': 'Decrease font size',
+    'font.reset': 'Reset to default 100%',
+    'font.increase': 'Increase font size',
+    'font.current': 'Current',
 
     'hero.badge': 'CYBER SECURITY AWARENESS PORTAL',
     'hero.title': 'Protect Your Digital World with Modern Cyber Security',
@@ -1090,11 +1100,18 @@ const knowledgeExamQuestions = [
    ========================================= */
 const STORAGE_KEYS = {
   theme: 'cybershield_theme',
-  lang: 'cybershield_lang'
+  lang: 'cybershield_lang',
+  fontSize: 'cybershield_font_size'
 };
+
+const FONT_SIZE_MIN = 85;
+const FONT_SIZE_MAX = 125;
+const FONT_SIZE_DEFAULT = 100;
+const FONT_SIZE_STEP = 5;
 
 let currentLang = 'th';
 let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+let currentFontSize = FONT_SIZE_DEFAULT;
 let activeThreatId = null;
 
 // Quiz State (Phishing Mini-Game)
@@ -1137,6 +1154,54 @@ function updateThemeLabel() {
 }
 
 /* =========================================
+   Font Size Control (85% - 125%, Root HTML %)
+   ========================================= */
+function applyFontSize(size) {
+  const parsed = parseInt(size, 10);
+  const clamped = isNaN(parsed)
+    ? FONT_SIZE_DEFAULT
+    : Math.min(FONT_SIZE_MAX, Math.max(FONT_SIZE_MIN, parsed));
+
+  currentFontSize = clamped;
+  document.documentElement.style.fontSize = `${currentFontSize}%`;
+  try {
+    localStorage.setItem(STORAGE_KEYS.fontSize, String(currentFontSize));
+  } catch (e) {}
+  updateFontSizeControls();
+}
+
+function updateFontSizeControls() {
+  const group = document.getElementById('fontSizeGroup');
+  const decBtn = document.getElementById('fontDecreaseBtn');
+  const resetBtn = document.getElementById('fontResetBtn');
+  const incBtn = document.getElementById('fontIncreaseBtn');
+
+  if (group) {
+    group.setAttribute('aria-label', t('font.groupLabel'));
+  }
+
+  const decTip = `${t('font.decrease')} (${currentFontSize}%)`;
+  const resetTip = `${t('font.reset')} (${t('font.current')}: ${currentFontSize}%)`;
+  const incTip = `${t('font.increase')} (${currentFontSize}%)`;
+
+  if (decBtn) {
+    decBtn.disabled = currentFontSize <= FONT_SIZE_MIN;
+    decBtn.setAttribute('data-tooltip', decTip);
+    decBtn.setAttribute('aria-label', decTip);
+  }
+  if (resetBtn) {
+    resetBtn.classList.toggle('is-default', currentFontSize === FONT_SIZE_DEFAULT);
+    resetBtn.setAttribute('data-tooltip', resetTip);
+    resetBtn.setAttribute('aria-label', resetTip);
+  }
+  if (incBtn) {
+    incBtn.disabled = currentFontSize >= FONT_SIZE_MAX;
+    incBtn.setAttribute('data-tooltip', incTip);
+    incBtn.setAttribute('aria-label', incTip);
+  }
+}
+
+/* =========================================
    Language Switcher (TH / EN)
    ========================================= */
 function applyLanguage(lang) {
@@ -1167,6 +1232,7 @@ function applyLanguage(lang) {
   });
 
   updateThemeLabel();
+  updateFontSizeControls();
   updatePasswordVisibilityLabel();
   evaluatePassword();
   updateReadinessScore();
@@ -1917,6 +1983,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Font Size Control buttons (A- / A / A+)
+  const fontDecreaseBtn = document.getElementById('fontDecreaseBtn');
+  const fontResetBtn = document.getElementById('fontResetBtn');
+  const fontIncreaseBtn = document.getElementById('fontIncreaseBtn');
+  if (fontDecreaseBtn) {
+    fontDecreaseBtn.addEventListener('click', () => applyFontSize(currentFontSize - FONT_SIZE_STEP));
+  }
+  if (fontResetBtn) {
+    fontResetBtn.addEventListener('click', () => applyFontSize(FONT_SIZE_DEFAULT));
+  }
+  if (fontIncreaseBtn) {
+    fontIncreaseBtn.addEventListener('click', () => applyFontSize(currentFontSize + FONT_SIZE_STEP));
+  }
+
   // Mobile menu toggle
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
@@ -2034,12 +2114,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load saved preferences & initial render
   let savedLang = 'th';
+  let savedFontSize = FONT_SIZE_DEFAULT;
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.lang);
     if (stored === 'th' || stored === 'en') savedLang = stored;
+    const storedFont = parseInt(localStorage.getItem(STORAGE_KEYS.fontSize), 10);
+    if (!isNaN(storedFont)) savedFontSize = storedFont;
   } catch (e) {}
 
   generateSecurePassword();
   applyTheme(currentTheme);
+  applyFontSize(savedFontSize);
   applyLanguage(savedLang);
 });
