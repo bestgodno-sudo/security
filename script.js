@@ -1138,7 +1138,8 @@ const STORAGE_KEYS = {
   geminiModel: 'cybershield_gemini_model'
 };
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+const DEPRECATED_GEMINI_MODELS = ['gemini-2.5-pro', 'gemini-2.5-flash-lite', 'gemini-1.5-pro', 'gemini-1.5-flash'];
 
 const FONT_SIZE_MIN = 85;
 const FONT_SIZE_MAX = 125;
@@ -1918,9 +1919,60 @@ function getStoredGeminiKey() {
 
 function getStoredGeminiModel() {
   try {
-    return localStorage.getItem(STORAGE_KEYS.geminiModel) || DEFAULT_GEMINI_MODEL;
+    const saved = localStorage.getItem(STORAGE_KEYS.geminiModel);
+    if (!saved || DEPRECATED_GEMINI_MODELS.includes(saved)) {
+      return DEFAULT_GEMINI_MODEL;
+    }
+    return saved;
   } catch (e) {
     return DEFAULT_GEMINI_MODEL;
+  }
+}
+
+async function fetchAvailableGeminiModels(apiKey) {
+  if (!apiKey) return [];
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': apiKey }
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!data || !Array.isArray(data.models)) return [];
+    const usable = data.models
+      .filter(
+        (m) =>
+          m &&
+          typeof m.name === 'string' &&
+          m.name.startsWith('models/gemini-') &&
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent')
+      )
+      .map((m) => m.name.replace(/^models\//, ''))
+      .filter((id) => !id.includes('embedding') && !id.includes('aqa') && !DEPRECATED_GEMINI_MODELS.includes(id));
+
+    // Prefer newest flash models at the top
+    usable.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+
+    if (usable.length && geminiModelSelect) {
+      const current = getStoredGeminiModel();
+      geminiModelSelect.innerHTML = '';
+      usable.forEach((id) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = id === DEFAULT_GEMINI_MODEL ? `${id} (Recommended)` : id;
+        geminiModelSelect.appendChild(opt);
+      });
+      const chosen = usable.includes(current)
+        ? current
+        : usable.find((id) => id.includes('flash')) || usable[0];
+      geminiModelSelect.value = chosen;
+      try {
+        localStorage.setItem(STORAGE_KEYS.geminiModel, chosen);
+      } catch (e) {}
+    }
+    return usable;
+  } catch (e) {
+    return [];
   }
 }
 
@@ -1946,16 +1998,20 @@ function toggleChatSettings(forceState) {
   chatSettingsBtn.setAttribute('aria-expanded', String(shouldOpen));
 
   if (shouldOpen) {
-    if (geminiApiKeyInput) geminiApiKeyInput.value = getStoredGeminiKey();
+    const storedKey = getStoredGeminiKey();
+    if (geminiApiKeyInput) geminiApiKeyInput.value = storedKey;
     if (geminiModelSelect) geminiModelSelect.value = getStoredGeminiModel();
     if (apiKeyStatus) {
       apiKeyStatus.textContent = '';
       apiKeyStatus.classList.remove('err');
     }
+    if (storedKey) {
+      fetchAvailableGeminiModels(storedKey);
+    }
   }
 }
 
-function saveGeminiSettings() {
+async function saveGeminiSettings() {
   if (!geminiApiKeyInput || !apiKeyStatus) return;
   const key = geminiApiKeyInput.value.trim();
   const model = geminiModelSelect ? geminiModelSelect.value : DEFAULT_GEMINI_MODEL;
@@ -1975,6 +2031,7 @@ function saveGeminiSettings() {
   apiKeyStatus.classList.remove('err');
   apiKeyStatus.textContent = t('chat.savedMsg');
   updateChatModeIndicator();
+  fetchAvailableGeminiModels(key);
 }
 
 function clearGeminiSettings() {
@@ -2000,12 +2057,32 @@ function clearGeminiSettings() {
  * @param {string} message - The user's input message.
  * @returns {Promise<string>} - The assistant's reply text.
  */
+async function callGeminiEndpoint(apiKey, model, systemPrompt, contents) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  return fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+      system_instruction: {
+        parts: [{ text: systemPrompt }]
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 700
+      }
+    })
+  });
+}
+
 async function sendMessageToAI(message) {
   const apiKey = getStoredGeminiKey();
-  const model = getStoredGeminiModel();
+  let model = getStoredGeminiModel();
 
   if (apiKey) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const systemPrompt =
       currentLang === 'en'
         ? 'You are CyberShield Assistant, a concise, friendly, and practical Cyber Security educator and defender. Answer clearly in English (or match the user language if they ask in Thai). Give actionable defensive advice on phishing, ransomware, passwords, 2FA, Zero Trust, and incident response. Mention Thailand emergency hotlines (1441 AOC Cyber Police, ThaiCERT, 1212 OCC) when relevant to victims in Thailand. Never provide instructions for illegal hacking or exploiting targets.'
@@ -2016,23 +2093,25 @@ async function sendMessageToAI(message) {
       { role: 'user', parts: [{ text: message }] }
     ];
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: systemPrompt }]
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 700
-        }
-      })
-    });
+    let response = await callGeminiEndpoint(apiKey, model, systemPrompt, contents);
+
+    // Auto-fallback if the selected model is unavailable/deprecated for this API key (HTTP 404)
+    if (response.status === 404) {
+      const available = await fetchAvailableGeminiModels(apiKey);
+      const fallbackModel =
+        (available && available.find((id) => id !== model && id.includes('flash'))) ||
+        (available && available.find((id) => id !== model)) ||
+        (model !== DEFAULT_GEMINI_MODEL ? DEFAULT_GEMINI_MODEL : null);
+
+      if (fallbackModel) {
+        model = fallbackModel;
+        try {
+          localStorage.setItem(STORAGE_KEYS.geminiModel, model);
+        } catch (e) {}
+        if (geminiModelSelect) geminiModelSelect.value = model;
+        response = await callGeminiEndpoint(apiKey, model, systemPrompt, contents);
+      }
+    }
 
     if (!response.ok) {
       let errDetail = '';
