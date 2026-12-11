@@ -16,6 +16,7 @@ const translations = {
     'nav.pillars': 'หลักการป้องกัน',
     'nav.tools': 'เครื่องมือตรวจสอบ',
     'nav.practices': 'แนวทางปฏิบัติ',
+    'nav.assessment': 'แบบทดสอบ 10 ข้อ',
 
     'theme.dark': 'โหมดมืด',
     'theme.light': 'โหมดสว่าง',
@@ -182,6 +183,27 @@ const translations = {
     'practices.p5.desc':
       'เพิกถอนสิทธิ์แอปที่ไม่ใช้งาน ลบบัญชีเก่าที่ไม่จำเป็น และจำกัดการเปิดเผยข้อมูลส่วนตัวในที่สาธารณะ',
 
+    'exam.eyebrow': '05 // ประเมินความเข้าใจ',
+    'exam.title': 'แบบทดสอบความรู้ Cyber Security (10 ข้อ)',
+    'exam.subtitle': 'ทบทวนความเข้าใจจากเนื้อหาทั้งหมดบนเว็บไซต์ ทั้งภัยคุกคาม หลักการป้องกัน CIA Triad, Zero Trust, แนวทางปฏิบัติ และสายด่วนฉุกเฉิน',
+    'exam.scoreLabel': 'คะแนน:',
+    'exam.next': 'ข้อถัดไป',
+    'exam.finish': 'ดูผลคะแนนรวม',
+    'exam.restart': 'ทำแบบทดสอบใหม่อีกครั้ง',
+    'exam.correctHead': 'ถูกต้อง! ยอดเยี่ยมมาก',
+    'exam.wrongHead': 'ยังไม่ถูกต้อง — มาดูคำอธิบายกัน',
+    'exam.reviewTitle': 'สรุปคำตอบทั้ง 10 ข้อ',
+    'exam.yourAnswer': 'คำตอบของคุณ:',
+    'exam.correctAnswer': 'คำตอบที่ถูกต้อง:',
+    'exam.rankExpert': 'ระดับ: CYBER GUARDIAN (ผู้เชี่ยวชาญ)',
+    'exam.rankPro': 'ระดับ: SECURITY DEFENDER (ผู้พิทักษ์ไซเบอร์)',
+    'exam.rankLearner': 'ระดับ: CYBER LEARNER (กำลังพัฒนา)',
+    'exam.rankStarter': 'ระดับ: BEGINNER (ควรทบทวนเนื้อหาเพิ่มเติม)',
+    'exam.descExpert': 'สุดยอด! คุณเข้าใจหลักการความมั่นคงปลอดภัยทางไซเบอร์และวิธีรับมือภัยคุกคามได้อย่างแม่นยำมาก',
+    'exam.descPro': 'ทำได้ดีมาก! คุณมีพื้นฐานด้าน Cyber Security ที่แข็งแรง ลองทบทวนข้อที่พลาดด้านล่างเพื่อความแม่นยำ 100%',
+    'exam.descLearner': 'เริ่มต้นได้ดี! ลองอ่านรายละเอียดในการ์ดภัยคุกคามและแนวทางปฏิบัติบนหน้าเว็บเพิ่มเติม แล้วกลับมาลองใหม่',
+    'exam.descStarter': 'แนะนำให้ลองทบทวนเนื้อหาในส่วนที่ 01–04 และคลิกดูรายละเอียดภัยคุกคามแต่ละหัวข้อ แล้วลองทำแบบทดสอบอีกครั้งครับ',
+
     'footer.tagline': 'ความรู้คือแนวป้องกันด่านแรกในโลกไซเบอร์',
     'footer.about':
       'แพลตฟอร์มการเรียนรู้ด้านความมั่นคงปลอดภัยทางไซเบอร์ เพื่อสร้างภูมิคุ้มกันดิจิทัลให้บุคคลทั่วไปและองค์กร',
@@ -220,6 +242,7 @@ const translations = {
     'nav.pillars': 'Core Pillars',
     'nav.tools': 'Security Lab',
     'nav.practices': 'Best Practices',
+    'nav.assessment': '10-Q Quiz',
 
     'theme.dark': 'Dark',
     'theme.light': 'Light',
@@ -385,6 +408,27 @@ const translations = {
     'practices.p5.title': 'Audit Permissions & Minimize Digital Footprint',
     'practices.p5.desc':
       'Revoke access from unused apps, delete dormant accounts, and limit sensitive personal details shared publicly online.',
+
+    'exam.eyebrow': '05 // KNOWLEDGE ASSESSMENT',
+    'exam.title': 'Cyber Security Knowledge Quiz (10 Questions)',
+    'exam.subtitle': 'Test your understanding of everything covered on this site: threats, CIA Triad, Zero Trust, best practices, and emergency hotlines.',
+    'exam.scoreLabel': 'Score:',
+    'exam.next': 'Next Question',
+    'exam.finish': 'View Final Score',
+    'exam.restart': 'Retake Quiz',
+    'exam.correctHead': 'Correct! Well done.',
+    'exam.wrongHead': 'Not quite — here is why:',
+    'exam.reviewTitle': 'Review All 10 Questions',
+    'exam.yourAnswer': 'Your answer:',
+    'exam.correctAnswer': 'Correct answer:',
+    'exam.rankExpert': 'RANK: CYBER GUARDIAN',
+    'exam.rankPro': 'RANK: SECURITY DEFENDER',
+    'exam.rankLearner': 'RANK: CYBER LEARNER',
+    'exam.rankStarter': 'RANK: STARTER (REVIEW RECOMMENDED)',
+    'exam.descExpert': 'Outstanding! You have mastered the core cyber security principles and threat responses covered on this portal.',
+    'exam.descPro': 'Great work! You have a solid security foundation—review any missed questions below to hit 100%.',
+    'exam.descLearner': 'Good effort! Revisit the threat detail modals and best practices above, then try again.',
+    'exam.descStarter': 'Take a quick review through Sections 01–04 and click the threat cards to explore real-world examples, then retake the quiz!',
 
     'footer.tagline': 'Awareness is your first line of defense in cyberspace.',
     'footer.about':
@@ -755,6 +799,293 @@ const phishingQuestions = [
 ];
 
 /* =========================================
+   3. 10-Question Cyber Security Knowledge Exam
+   (Directly based on CyberShield website content)
+   ========================================= */
+const knowledgeExamQuestions = [
+  {
+    id: 1,
+    correctIndex: 2,
+    th: {
+      topic: 'ภัยคุกคาม: ฟิชชิง (Phishing)',
+      question: 'ข้อใดคือสัญญาณเตือนที่ชัดเจนที่สุดของข้อความ Phishing?',
+      options: [
+        'อีเมลแจ้งเตือนความปลอดภัยจากโดเมนทางการที่ไม่ขอรหัสผ่าน',
+        'การแนะนำให้ผู้ใช้เปิดแอปทางการด้วยตนเองเพื่อตรวจสอบการตั้งค่า',
+        'ข้อความเร่งรัดให้รีบคลิกลิงก์โดเมนแปลกและกรอกรหัส OTP ภายใน 15 นาที',
+        'การแจ้งให้เปิดใช้งาน Passkey หรือ Authenticator App'
+      ],
+      explanation:
+        'มิจฉาชีพฟิชชิงมักสร้างความตื่นตระหนกด้วยเวลาที่จำกัด ใช้โดเมนปลอมหรือสะกดผิด (Typosquatting) และหลอกขอรหัสผ่านหรือ OTP ผ่านลิงก์'
+    },
+    en: {
+      topic: 'Threat: Phishing',
+      question: 'Which of the following is the clearest red flag of a Phishing message?',
+      options: [
+        'A security alert from an official domain that does not ask for your password',
+        'Advice telling you to open the official app directly to review settings',
+        'An urgent message forcing you to click an unfamiliar domain and enter an OTP within 15 minutes',
+        'A prompt recommending Passkeys or an Authenticator app'
+      ],
+      explanation:
+        'Phishing attacks rely on artificial urgency, lookalike or unofficial domains, and luring victims into submitting passwords or OTPs through a link.'
+    }
+  },
+  {
+    id: 2,
+    correctIndex: 0,
+    th: {
+      topic: 'ภัยคุกคาม: แรนซัมแวร์ (Ransomware)',
+      question: 'หากพบว่าคอมพิวเตอร์ติด Ransomware และไฟล์เริ่มถูกเข้ารหัส ขั้นตอนแรกที่ควรทำทันทีคือข้อใด?',
+      options: [
+        'ตัดการเชื่อมต่อเครือข่ายทันที (ถอดสาย LAN / ปิด Wi-Fi) เพื่อหยุดการแพร่กระจาย',
+        'รีบโอนเงินค่าไถ่ให้ผู้โจมตีภายใน 1 ชั่วโมงเพื่อให้ได้ไฟล์คืน',
+        'ส่งไฟล์ที่ถูกเข้ารหัสไปให้เพื่อนร่วมงานช่วยเปิดดูทางอีเมล',
+        'ปิดโปรแกรมแอนตี้ไวรัสแล้วรีสตาร์ทเครื่องซ้ำหลายครั้ง'
+      ],
+      explanation:
+        'การแยกเครื่องออกจากเครือข่ายทันทีช่วยยับยั้งไม่ให้ Ransomware แพร่กระจายไปยังไดรฟ์แชร์และเครื่องอื่นในองค์กร และไม่ควรรีบจ่ายค่าไถ่เพราะไม่มีหลักประกันว่าจะได้ข้อมูลคืน'
+    },
+    en: {
+      topic: 'Threat: Ransomware',
+      question: 'If a computer is hit by Ransomware and files begin getting encrypted, what should you do FIRST?',
+      options: [
+        'Disconnect from the network immediately (unplug Ethernet / turn off Wi-Fi) to stop lateral spread',
+        'Pay the ransom immediately within one hour to guarantee recovery',
+        'Email the encrypted files to coworkers to see if they can open them',
+        'Disable antivirus software and reboot repeatedly'
+      ],
+      explanation:
+        'Immediately isolating the infected machine stops ransomware from spreading across shared network drives and other systems. Paying a ransom never guarantees file recovery.'
+    }
+  },
+  {
+    id: 3,
+    correctIndex: 1,
+    th: {
+      topic: 'ภัยคุกคาม: วิศวกรรมสังคม (Social Engineering)',
+      question: 'หากมีคนโทรแอบอ้างเป็นเจ้าหน้าที่ตำรวจหรือฝ่ายไอที สั่งห้ามวางสายและให้โหลดแอปควบคุมหน้าจอ ควรรับมืออย่างไร?',
+      options: [
+        'ทำตามคำสั่งเพราะผู้โทรแจ้งชื่อและข้อมูลส่วนตัวบางส่วนของเราถูก',
+        'วางสายทันที แล้วตรวจสอบกลับไปยังหน่วยงานผ่านเบอร์ทางการที่ค้นหาเอง',
+        'โอนเงินจำนวนเล็กน้อยไปก่อนเพื่อแสดงความบริสุทธิ์ใจ',
+        'เปิดวิดีโอคอลให้ดูบัตรประชาชนเพื่อยืนยันตัวตน'
+      ],
+      explanation:
+        'วิศวกรรมสังคมใช้ความกลัวและพยายามแยกเหยื่อจากคนรอบข้าง วิธีรับมือที่ถูกต้องคือวางสายทันที ไม่ติดตั้งแอปควบคุมเครื่อง และตรวจสอบผ่านช่องทางทางการแยกต่างหาก'
+    },
+    en: {
+      topic: 'Threat: Social Engineering',
+      question: 'Someone calls claiming to be police or IT support, orders you not to hang up, and asks you to install a remote-control app. What should you do?',
+      options: [
+        'Comply because they know some of your personal details',
+        'Hang up immediately and independently verify using an official number you look up yourself',
+        'Transfer a small amount of money first to prove your innocence',
+        'Show your ID card over video call to confirm your identity'
+      ],
+      explanation:
+        'Social engineers leverage fear, authority, and isolation. Always hang up, never install remote-access apps on demand, and verify through an independent official channel.'
+    }
+  },
+  {
+    id: 4,
+    correctIndex: 3,
+    th: {
+      topic: 'ภัยคุกคาม: การโจมตีแบบ DDoS',
+      question: 'เทคโนโลยีกลุ่มใดต่อไปนี้ช่วยป้องกันและบรรเทาการโจมตีแบบ DDoS ได้อย่างมีประสิทธิภาพ?',
+      options: [
+        'การตั้งรหัสผ่านให้ยาวขึ้นเป็น 16 ตัวอักษร',
+        'การเปลี่ยนหน้าจอเป็นโหมดมืด (Dark Mode)',
+        'การปิดการใช้งาน HTTPS บนเว็บไซต์',
+        'การใช้ระบบ CDN, Web Application Firewall (WAF) และการกำหนด Rate Limiting'
+      ],
+      explanation:
+        'DDoS โจมตีด้วยการยิงทราฟฟิกมหาศาลให้เซิร์ฟเวอร์ล่ม จึงต้องใช้ CDN กระจายโหลดร่วมกับ WAF และ Rate Limiting เพื่อกรองคำขอผิดปกติ'
+    },
+    en: {
+      topic: 'Threat: DDoS Attacks',
+      question: 'Which set of defenses effectively mitigates Distributed Denial-of-Service (DDoS) attacks?',
+      options: [
+        'Increasing admin password length to 16 characters',
+        'Switching the website interface to Dark Mode',
+        'Disabling HTTPS encryption on the web server',
+        'Deploying a CDN, Web Application Firewall (WAF), and Rate Limiting'
+      ],
+      explanation:
+        'Because DDoS floods servers with massive botnet traffic, CDNs, WAF rules, and adaptive rate limiting absorb and filter malicious requests before they overwhelm origins.'
+    }
+  },
+  {
+    id: 5,
+    correctIndex: 1,
+    th: {
+      topic: 'ภัยคุกคาม: การดักจับกลางทาง (MITM)',
+      question: 'เมื่อจำเป็นต้องใช้งานอินเทอร์เน็ตผ่าน Wi-Fi สาธารณะ วิธีใดช่วยป้องกันการดักจับข้อมูล (MITM) ได้ดีที่สุด?',
+      options: [
+        'กดข้ามคำเตือนใบรับรอง SSL เพื่อให้เข้าเว็บได้เร็วขึ้น',
+        'ใช้งานเฉพาะเว็บไซต์ HTTPS และเชื่อมต่อผ่าน VPN ที่น่าเชื่อถือ',
+        'ใช้รหัสผ่านเดียวกันทุกเว็บจะได้ไม่ต้องพิมพ์หลายรอบ',
+        'เปิดการเชื่อมต่อ Wi-Fi อัตโนมัติ (Auto-Join) ไว้ตลอดเวลา'
+      ],
+      explanation:
+        'การเข้ารหัสด้วย HTTPS ร่วมกับ VPN ช่วยป้องกันไม่ให้ผู้โจมตีที่ดักฟังบนเครือข่าย Wi-Fi สาธารณะสามารถอ่านหรือแก้ไขข้อมูลระหว่างทางได้'
+    },
+    en: {
+      topic: 'Threat: Man-in-the-Middle (MITM)',
+      question: 'When connecting to public Wi-Fi, what is the best way to protect against Man-in-the-Middle (MITM) interception?',
+      options: [
+        'Click through SSL certificate warnings to load pages faster',
+        'Use HTTPS websites exclusively and connect through a trusted VPN',
+        'Reuse the same password so you type less on public networks',
+        'Keep Wi-Fi Auto-Join enabled for all open hotspots'
+      ],
+      explanation:
+        'Enforcing HTTPS along with a reputable VPN encrypts traffic end-to-end, stopping eavesdroppers on rogue or open Wi-Fi hotspots from reading or altering your data.'
+    }
+  },
+  {
+    id: 6,
+    correctIndex: 0,
+    th: {
+      topic: 'ภัยคุกคาม: Zero-Day & Injection',
+      question: 'สำหรับนักพัฒนาเว็บ วิธีใดเป็นแนวทางหลักในการป้องกันช่องโหว่ SQL Injection?',
+      options: [
+        'ใช้ Parameterized Queries / Prepared Statements และตรวจสอบกรองอินพุตเสมอ',
+        'ซ่อนชื่อปุ่มบนหน้าเว็บด้วย CSS',
+        'เปลี่ยนชื่อไฟล์ HTML เป็นตัวพิมพ์ใหญ่ทั้งหมด',
+        'ปิดระบบบันทึก Log เพื่อไม่ให้มีข้อมูลเก็บไว้'
+      ],
+      explanation:
+        'การใช้ Parameterized Queries (Prepared Statements) แยกคำสั่ง SQL ออกจากข้อมูลที่ผู้ใช้ป้อนอย่างชัดเจน ร่วมกับการกรองอินพุตและการทำ Code Audit เป็นวิธีป้องกัน SQL Injection ที่ได้มาตรฐาน'
+    },
+    en: {
+      topic: 'Threat: Zero-Day & Injection',
+      question: 'For web developers, what is the primary defense against SQL Injection vulnerabilities?',
+      options: [
+        'Using Parameterized Queries / Prepared Statements and strict input validation',
+        'Hiding form buttons with CSS rules',
+        'Renaming HTML files to uppercase',
+        'Disabling server audit logs completely'
+      ],
+      explanation:
+        'Parameterized queries (prepared statements) strictly separate SQL logic from user-supplied data, preventing injected payloads from executing as database commands.'
+    }
+  },
+  {
+    id: 7,
+    correctIndex: 2,
+    th: {
+      topic: 'หลักการป้องกัน: CIA Triad',
+      question: 'ในหลักการ CIA Triad ตัวอักษร "I" (Integrity) หมายถึงอะไร?',
+      options: [
+        'การทำให้ระบบเปิดใช้งานได้ตลอด 24 ชั่วโมงโดยไม่ล่ม',
+        'การซ่อนข้อมูลไม่ให้ผู้ที่ไม่มีสิทธิ์มองเห็นได้',
+        'ความถูกต้องครบถ้วนของข้อมูล ป้องกันไม่ให้ถูกแก้ไขหรือปลอมแปลงโดยไม่ได้รับอนุญาต',
+        'การเชื่อมต่ออินเทอร์เน็ตความเร็วสูงภายในองค์กร'
+      ],
+      explanation:
+        'Integrity (ความถูกต้องครบถ้วน) คือการรับรองว่าข้อมูลไม่ถูกดัดแปลงโดยไม่ได้รับอนุญาต โดยมักใช้ค่าแฮช (Hashing), ลายเซ็นดิจิทัล และ Audit Logs ในการตรวจสอบ'
+    },
+    en: {
+      topic: 'Core Pillars: CIA Triad',
+      question: 'In the CIA Triad, what does the letter "I" (Integrity) represent?',
+      options: [
+        'Ensuring systems stay online 24/7 without downtime',
+        'Keeping secrets hidden from unauthorized viewers',
+        'Protecting data accuracy and completeness from unauthorized alteration or tampering',
+        'Providing high-speed internet bandwidth across an office'
+      ],
+      explanation:
+        'Integrity guarantees that data remains accurate and unaltered by unauthorized parties, typically enforced via cryptographic hashing, digital signatures, and audit logs.'
+    }
+  },
+  {
+    id: 8,
+    correctIndex: 1,
+    th: {
+      topic: 'หลักการป้องกัน: Zero Trust Model',
+      question: 'หัวใจสำคัญของแนวคิด Zero Trust คือข้อใด?',
+      options: [
+        'ไว้วางใจทุกอุปกรณ์ที่เชื่อมต่ออยู่ภายใน Wi-Fi ของบริษัทโดยอัตโนมัติ',
+        'ไม่ไว้วางใจโดยอัตโนมัติ ตรวจสอบตัวตน อุปกรณ์ และให้สิทธิ์น้อยที่สุด (Least Privilege) ทุกครั้ง',
+        'ยกเลิกการใช้รหัสผ่านและการยืนยันตัวตนเพื่อความสะดวกของพนักงาน',
+        'อนุญาตให้พนักงานทุกคนมีสิทธิ์ระดับผู้ดูแลระบบ (Admin)'
+      ],
+      explanation:
+        'Zero Trust ยึดหลัก "Never Trust, Always Verify" โดยตรวจสอบทุกคำขออย่างต่อเนื่องและกำหนดสิทธิ์เฉพาะเท่าที่จำเป็น (Least Privilege)'
+    },
+    en: {
+      topic: 'Core Pillars: Zero Trust Model',
+      question: 'What is the core philosophy of the Zero Trust security model?',
+      options: [
+        'Automatically trust every device connected inside the corporate office network',
+        'Never trust implicitly—continuously verify identity, device posture, and enforce Least Privilege',
+        'Remove authentication barriers so employees can access resources faster',
+        'Grant administrator privileges to all internal team members'
+      ],
+      explanation:
+        'Zero Trust operates on "Never Trust, Always Verify", verifying every user, device, and request with least-privilege access regardless of network location.'
+    }
+  },
+  {
+    id: 9,
+    correctIndex: 3,
+    th: {
+      topic: 'แนวทางปฏิบัติ: การสำรองข้อมูล 3-2-1',
+      question: 'หลักการสำรองข้อมูลแบบ 3-2-1 หมายถึงข้อใด?',
+      options: [
+        'เปลี่ยนรหัสผ่าน 3 ครั้งทุก 2 เดือน บน 1 อุปกรณ์',
+        'ใช้โปรแกรมแอนตี้ไวรัส 3 ตัว ไฟร์วอลล์ 2 ตัว และ VPN 1 ตัว',
+        'ตั้งรหัสผ่านยาว 3 ตัวพิมพ์ใหญ่ 2 ตัวเลข และ 1 สัญลักษณ์',
+        'เก็บข้อมูล 3 ชุด บนสื่อบันทึกต่างกัน 2 ประเภท และเก็บนอกสถานที่/คลาวด์อย่างน้อย 1 ชุด'
+      ],
+      explanation:
+        'กฎ 3-2-1 (3 ชุด, 2 สื่อต่างกัน, 1 ชุดนอกสถานที่หรือคลาวด์) ช่วยให้สามารถกู้คืนข้อมูลได้อย่างปลอดภัยแม้เกิดเหตุแรนซัมแวร์ ไฟไหม้ หรือฮาร์ดแวร์เสียหาย'
+    },
+    en: {
+      topic: 'Best Practices: 3-2-1 Backup Rule',
+      question: 'What does the 3-2-1 Backup Rule recommend?',
+      options: [
+        'Change passwords 3 times every 2 months on 1 device',
+        'Install 3 antivirus apps, 2 firewalls, and 1 VPN',
+        'Create passwords with 3 uppercase letters, 2 digits, and 1 symbol',
+        'Keep 3 copies of data on 2 different media types, with at least 1 copy stored off-site or in the cloud'
+      ],
+      explanation:
+        'The 3-2-1 rule (3 copies, 2 distinct media types, 1 off-site/cloud copy) ensures reliable data recovery after ransomware, theft, or hardware failure.'
+    }
+  },
+  {
+    id: 10,
+    correctIndex: 0,
+    th: {
+      topic: 'ช่องทางแจ้งเหตุฉุกเฉิน (ประเทศไทย)',
+      question: 'หากตกเป็นเหยื่อหลอกลวงออนไลน์ในประเทศไทยและต้องการแจ้งเหตุหรืออายัดบัญชีม้าด่วนตลอด 24 ชม. ควรโทรสายด่วนหมายเลขใด?',
+      options: [
+        '1441 — ศูนย์ AOC / ตำรวจไซเบอร์ (บช.สอท.)',
+        '1112 — บริการสั่งอาหารด่วน',
+        '1150 — สายด่วนร้านอาหาร',
+        '1669 — หมายเลขสำหรับกู้ภัยทางการแพทย์เท่านั้น'
+      ],
+      explanation:
+        'สายด่วน 1441 คือศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC) / ตำรวจไซเบอร์ (บช.สอท.) ให้บริการแจ้งเหตุและประสานอายัดบัญชีม้าตลอด 24 ชั่วโมง (นอกจากนี้ยังมี ThaiCERT และ 1212 OCC)'
+    },
+    en: {
+      topic: 'Emergency Contacts (Thailand)',
+      question: 'In Thailand, which 24/7 hotline should victims call to report online scams and request an emergency bank account freeze?',
+      options: [
+        '1441 — AOC Center / Cyber Crime Investigation Bureau (CCIB)',
+        '1112 — Food delivery hotline',
+        '1150 — Restaurant ordering hotline',
+        '1669 — Medical emergency ambulance only'
+      ],
+      explanation:
+        'Hotline 1441 connects to Thailand’s Anti-Online Scam Operation Center (AOC) & Cyber Police (CCIB) 24/7 for scam reporting and rapid account freezes (alongside ThaiCERT and 1212 OCC).'
+    }
+  }
+];
+
+/* =========================================
    App State
    ========================================= */
 const STORAGE_KEYS = {
@@ -766,12 +1097,17 @@ let currentLang = 'th';
 let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
 let activeThreatId = null;
 
-// Quiz State
+// Quiz State (Phishing Mini-Game)
 let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
 let quizLastChoice = null;
 let quizFinished = false;
+
+// 10-Question Knowledge Exam State
+let examIndex = 0;
+let examAnswers = [];
+let examFinished = false;
 
 // Chat State
 let chatSending = false;
@@ -835,6 +1171,7 @@ function applyLanguage(lang) {
   evaluatePassword();
   updateReadinessScore();
   renderQuiz();
+  renderExam();
 
   if (activeThreatId) {
     renderThreatModalContent(activeThreatId);
@@ -1232,6 +1569,210 @@ function restartQuiz() {
 }
 
 /* =========================================
+   10-Question Cyber Security Knowledge Exam Engine
+   ========================================= */
+const examStepBadge = document.getElementById('examStepBadge');
+const examTopicTag = document.getElementById('examTopicTag');
+const examLiveScore = document.getElementById('examLiveScore');
+const examProgressBar = document.getElementById('examProgressBar');
+const examDots = document.getElementById('examDots');
+const examQuestionView = document.getElementById('examQuestionView');
+const examQuestionText = document.getElementById('examQuestionText');
+const examOptions = document.getElementById('examOptions');
+const examExplanation = document.getElementById('examExplanation');
+const examExpHead = document.getElementById('examExpHead');
+const examExpText = document.getElementById('examExpText');
+const examNextBtn = document.getElementById('examNextBtn');
+const examResultView = document.getElementById('examResultView');
+const examRankBadge = document.getElementById('examRankBadge');
+const examFinalScore = document.getElementById('examFinalScore');
+const examFinalDesc = document.getElementById('examFinalDesc');
+const examReviewList = document.getElementById('examReviewList');
+
+function getExamScore() {
+  return examAnswers.reduce((acc, ans, idx) => {
+    if (ans === knowledgeExamQuestions[idx].correctIndex) return acc + 1;
+    return acc;
+  }, 0);
+}
+
+function renderExamDots() {
+  if (!examDots) return;
+  examDots.innerHTML = '';
+  knowledgeExamQuestions.forEach((q, idx) => {
+    const dot = document.createElement('span');
+    dot.className = 'exam-dot';
+    const ans = examAnswers[idx];
+    if (typeof ans === 'number') {
+      dot.classList.add(ans === q.correctIndex ? 'correct' : 'wrong');
+    } else if (!examFinished && idx === examIndex) {
+      dot.classList.add('current');
+    }
+    examDots.appendChild(dot);
+  });
+}
+
+function renderExam() {
+  if (!examQuestionView || !examResultView) return;
+  const total = knowledgeExamQuestions.length;
+  const score = getExamScore();
+  const letters = ['A', 'B', 'C', 'D'];
+
+  if (examLiveScore) examLiveScore.textContent = String(score);
+  renderExamDots();
+
+  if (examFinished) {
+    examQuestionView.hidden = true;
+    examResultView.hidden = false;
+    if (examStepBadge) examStepBadge.textContent = `${total} / ${total}`;
+    if (examTopicTag) examTopicTag.textContent = `${Math.round((score / total) * 100)}%`;
+    if (examProgressBar) examProgressBar.style.width = '100%';
+    if (examFinalScore) examFinalScore.textContent = `${score} / ${total}`;
+
+    let rankKey = 'exam.rankStarter';
+    let descKey = 'exam.descStarter';
+    if (score >= 9) {
+      rankKey = 'exam.rankExpert';
+      descKey = 'exam.descExpert';
+    } else if (score >= 7) {
+      rankKey = 'exam.rankPro';
+      descKey = 'exam.descPro';
+    } else if (score >= 5) {
+      rankKey = 'exam.rankLearner';
+      descKey = 'exam.descLearner';
+    }
+    if (examRankBadge) examRankBadge.textContent = t(rankKey);
+    if (examFinalDesc) examFinalDesc.textContent = t(descKey);
+
+    // Build full 10-question review list
+    if (examReviewList) {
+      examReviewList.innerHTML = '';
+      knowledgeExamQuestions.forEach((q, idx) => {
+        const loc = q[currentLang] || q.th;
+        const userAns = examAnswers[idx];
+        const isCorrect = userAns === q.correctIndex;
+
+        const item = document.createElement('div');
+        item.className = `exam-review-item ${isCorrect ? 'rev-correct' : 'rev-wrong'}`;
+
+        const qEl = document.createElement('div');
+        qEl.className = 'exam-review-q';
+        qEl.textContent = `${idx + 1}. ${loc.question}`;
+
+        const ansEl = document.createElement('div');
+        ansEl.className = 'exam-review-ans';
+
+        const yourLine = document.createElement('span');
+        const userOptText = typeof userAns === 'number' ? loc.options[userAns] : '-';
+        yourLine.appendChild(document.createTextNode(`${t('exam.yourAnswer')} `));
+        const yourVal = document.createElement('span');
+        if (!isCorrect) yourVal.className = 'wrong-ans';
+        yourVal.textContent = `${letters[userAns] || '-'}. ${userOptText}`;
+        yourLine.appendChild(yourVal);
+        ansEl.appendChild(yourLine);
+
+        if (!isCorrect) {
+          const correctLine = document.createElement('span');
+          correctLine.appendChild(document.createTextNode(`${t('exam.correctAnswer')} `));
+          const correctStrong = document.createElement('strong');
+          correctStrong.textContent = `${letters[q.correctIndex]}. ${loc.options[q.correctIndex]}`;
+          correctLine.appendChild(correctStrong);
+          ansEl.appendChild(correctLine);
+        }
+
+        item.appendChild(qEl);
+        item.appendChild(ansEl);
+        examReviewList.appendChild(item);
+      });
+    }
+    return;
+  }
+
+  examQuestionView.hidden = false;
+  examResultView.hidden = true;
+
+  const q = knowledgeExamQuestions[examIndex];
+  const loc = q[currentLang] || q.th;
+  const userAns = examAnswers[examIndex];
+  const isAnswered = typeof userAns === 'number';
+
+  if (examStepBadge) examStepBadge.textContent = `${examIndex + 1} / ${total}`;
+  if (examTopicTag) examTopicTag.textContent = loc.topic;
+  if (examProgressBar) {
+    const pct = Math.round(((examIndex + (isAnswered ? 1 : 0)) / total) * 100);
+    examProgressBar.style.width = `${Math.max(pct, 10)}%`;
+  }
+  if (examQuestionText) examQuestionText.textContent = `${examIndex + 1}. ${loc.question}`;
+
+  if (examOptions) {
+    examOptions.innerHTML = '';
+    loc.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'exam-option-btn';
+      btn.disabled = isAnswered;
+
+      if (isAnswered) {
+        if (idx === q.correctIndex) {
+          btn.classList.add('opt-correct');
+        } else if (idx === userAns) {
+          btn.classList.add('opt-wrong');
+        }
+      }
+
+      const letterSpan = document.createElement('span');
+      letterSpan.className = 'exam-opt-letter';
+      letterSpan.textContent = letters[idx];
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = optText;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', () => handleExamAnswer(idx));
+      examOptions.appendChild(btn);
+    });
+  }
+
+  if (examExplanation) {
+    if (isAnswered) {
+      const isCorrect = userAns === q.correctIndex;
+      examExplanation.hidden = false;
+      examExplanation.className = `exam-explanation ${isCorrect ? 'correct' : 'wrong'}`;
+      if (examExpHead) examExpHead.textContent = isCorrect ? t('exam.correctHead') : t('exam.wrongHead');
+      if (examExpText) examExpText.textContent = loc.explanation;
+      if (examNextBtn) {
+        examNextBtn.textContent = examIndex === total - 1 ? t('exam.finish') : t('exam.next');
+      }
+    } else {
+      examExplanation.hidden = true;
+    }
+  }
+}
+
+function handleExamAnswer(optionIndex) {
+  if (examFinished || typeof examAnswers[examIndex] === 'number') return;
+  examAnswers[examIndex] = optionIndex;
+  renderExam();
+}
+
+function nextExamQuestion() {
+  if (examIndex < knowledgeExamQuestions.length - 1) {
+    examIndex += 1;
+  } else {
+    examFinished = true;
+  }
+  renderExam();
+}
+
+function restartExam() {
+  examIndex = 0;
+  examAnswers = [];
+  examFinished = false;
+  renderExam();
+}
+
+/* =========================================
    CyberShield Assistant Chatbot
    Dedicated API-ready function: sendMessageToAI(message)
    ========================================= */
@@ -1470,6 +2011,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (quizNextBtn) quizNextBtn.addEventListener('click', nextQuizStep);
   const quizRestartBtn = document.getElementById('quizRestartBtn');
   if (quizRestartBtn) quizRestartBtn.addEventListener('click', restartQuiz);
+
+  // 10-Question Knowledge Exam events
+  if (examNextBtn) examNextBtn.addEventListener('click', nextExamQuestion);
+  const examRestartBtn = document.getElementById('examRestartBtn');
+  if (examRestartBtn) examRestartBtn.addEventListener('click', restartExam);
 
   // Chatbot events
   if (chatFab) chatFab.addEventListener('click', () => toggleChatWindow());

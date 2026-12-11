@@ -1254,6 +1254,315 @@ a {
 }
 
 /* =========================================
+   05: 10-Question Knowledge Assessment Quiz
+   ========================================= */
+.exam-card {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.exam-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.exam-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exam-step-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.exam-topic-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+
+.exam-score-wrap {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.exam-score-wrap strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.exam-progress-track {
+  margin-bottom: 14px;
+}
+
+.exam-dots {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  margin-bottom: 26px;
+}
+
+.exam-dot {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.exam-dot.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.exam-dot.correct {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.exam-dot.wrong {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.exam-question {
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+
+.exam-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.exam-option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), transform 0.12s ease;
+}
+
+.exam-option-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.exam-option-btn:disabled {
+  cursor: default;
+}
+
+.exam-opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.exam-option-btn.opt-correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.exam-option-btn.opt-correct .exam-opt-letter {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.exam-option-btn.opt-wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.exam-option-btn.opt-wrong .exam-opt-letter {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.exam-explanation {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  animation: fadeIn 0.2s ease;
+}
+
+.exam-explanation[hidden] {
+  display: none;
+}
+
+.exam-explanation.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.exam-explanation.wrong {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.exam-exp-head {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.exam-exp-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.exam-exp-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.exam-result[hidden] {
+  display: none;
+}
+
+.exam-result-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 20px;
+  border-radius: 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.exam-rank-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.exam-final-score {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.exam-final-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 6px;
+}
+
+.exam-review-section h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.exam-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-review-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  font-size: 0.88rem;
+}
+
+.exam-review-item.rev-correct {
+  border-left-color: var(--accent);
+}
+
+.exam-review-item.rev-wrong {
+  border-left-color: #ef4444;
+}
+
+.exam-review-q {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.exam-review-ans {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exam-review-ans strong {
+  color: var(--accent);
+}
+
+.exam-review-ans .wrong-ans {
+  color: var(--sev-critical-fg);
+}
+
+@media (max-width: 768px) {
+  .exam-card {
+    padding: 20px;
+  }
+}
+
+/* =========================================
    Enhanced Footer & Emergency Contacts
    ========================================= */
 .site-footer {

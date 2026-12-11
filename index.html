@@ -46,6 +46,7 @@
         <a href="#pillars" data-i18n="nav.pillars">หลักการป้องกัน</a>
         <a href="#tools" data-i18n="nav.tools">เครื่องมือตรวจสอบ</a>
         <a href="#practices" data-i18n="nav.practices">แนวทางปฏิบัติ</a>
+        <a href="#assessment" data-i18n="nav.assessment">แบบทดสอบ 10 ข้อ</a>
       </nav>
 
       <div class="nav-controls">
@@ -627,6 +628,65 @@
             <div>
               <h3 data-i18n="practices.p5.title">ตรวจสอบสิทธิ์แอปและลดรอยเท้าดิจิทัล</h3>
               <p data-i18n="practices.p5.desc">เพิกถอนสิทธิ์แอปที่ไม่ใช้งาน ลบบัญชีเก่าที่ไม่จำเป็น และจำกัดการเปิดเผยข้อมูลส่วนตัวในที่สาธารณะ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: 10-Question Cyber Security Knowledge Quiz -->
+    <section class="section" id="assessment">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="exam.eyebrow">05 // KNOWLEDGE ASSESSMENT</span>
+          <h2 data-i18n="exam.title">แบบทดสอบความรู้ Cyber Security (10 ข้อ)</h2>
+          <p data-i18n="exam.subtitle">ทบทวนความเข้าใจจากเนื้อหาทั้งหมดบนเว็บไซต์ ทั้งภัยคุกคาม หลักการป้องกัน CIA Triad, Zero Trust, แนวทางปฏิบัติ และสายด่วนฉุกเฉิน</p>
+        </div>
+
+        <div class="exam-card" id="examCard">
+          <!-- Top status bar -->
+          <div class="exam-topbar">
+            <div class="exam-progress-meta">
+              <span class="mono exam-step-badge" id="examStepBadge">1 / 10</span>
+              <span class="exam-topic-tag" id="examTopicTag"></span>
+            </div>
+            <div class="exam-score-wrap mono">
+              <span data-i18n="exam.scoreLabel">คะแนน:</span>
+              <strong id="examLiveScore">0</strong> / 10
+            </div>
+          </div>
+
+          <!-- Progress Track & Step Dots -->
+          <div class="progress-track exam-progress-track">
+            <div class="progress-fill" id="examProgressBar" style="width: 10%"></div>
+          </div>
+          <div class="exam-dots" id="examDots" aria-label="Quiz progress indicators"></div>
+
+          <!-- Question View -->
+          <div id="examQuestionView">
+            <h3 class="exam-question" id="examQuestionText"></h3>
+            <div class="exam-options" id="examOptions" role="radiogroup" aria-labelledby="examQuestionText"></div>
+
+            <div class="exam-explanation" id="examExplanation" hidden aria-live="polite">
+              <div class="exam-exp-head" id="examExpHead"></div>
+              <p class="exam-exp-text" id="examExpText"></p>
+              <div class="exam-exp-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="examNextBtn" data-i18n="exam.next">ข้อถัดไป</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Summary View -->
+          <div id="examResultView" class="exam-result" hidden>
+            <div class="exam-result-hero">
+              <span class="exam-rank-badge mono" id="examRankBadge"></span>
+              <div class="exam-final-score mono" id="examFinalScore">0 / 10</div>
+              <p class="exam-final-desc" id="examFinalDesc"></p>
+              <button type="button" class="btn btn-primary btn-sm" id="examRestartBtn" data-i18n="exam.restart">ทำแบบทดสอบใหม่อีกครั้ง</button>
+            </div>
+            <div class="exam-review-section">
+              <h4 data-i18n="exam.reviewTitle">สรุปคำตอบทั้ง 10 ข้อ</h4>
+              <div class="exam-review-list" id="examReviewList"></div>
             </div>
           </div>
         </div>
