@@ -1141,7 +1141,16 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
-const DEPRECATED_GEMINI_MODELS = ['gemini-2.5-pro', 'gemini-2.5-flash-lite', 'gemini-1.5-pro', 'gemini-1.5-flash'];
+const RECOMMENDED_GEMINI_MODELS = [
+  { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash (Recommended)' },
+  { id: 'gemini-flash-latest', label: 'gemini-flash-latest (Latest)' },
+  { id: 'gemini-3.7-flash', label: 'gemini-3.7-flash (Stable)' },
+  { id: 'gemini-3.6-flash', label: 'gemini-3.6-flash (Stable)' },
+  { id: 'gemini-3.5-flash', label: 'gemini-3.5-flash (Stable)' },
+  { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Fast)' },
+  { id: 'gemini-flash-lite-latest', label: 'gemini-flash-lite-latest (Fast)' }
+];
+const ALLOWED_GEMINI_MODEL_IDS = RECOMMENDED_GEMINI_MODELS.map((m) => m.id);
 
 const FONT_SIZE_MIN = 85;
 const FONT_SIZE_MAX = 125;
@@ -1922,7 +1931,7 @@ function getStoredGeminiKey() {
 function getStoredGeminiModel() {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS.geminiModel);
-    if (!saved || DEPRECATED_GEMINI_MODELS.includes(saved)) {
+    if (!saved || !ALLOWED_GEMINI_MODEL_IDS.includes(saved)) {
       return DEFAULT_GEMINI_MODEL;
     }
     return saved;
@@ -1932,49 +1941,49 @@ function getStoredGeminiModel() {
 }
 
 async function fetchAvailableGeminiModels(apiKey) {
-  if (!apiKey) return [];
+  if (!apiKey) return ALLOWED_GEMINI_MODEL_IDS;
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
       headers: { 'x-goog-api-key': apiKey }
     });
-    if (!res.ok) return [];
+    if (!res.ok) return ALLOWED_GEMINI_MODEL_IDS;
     const data = await res.json();
-    if (!data || !Array.isArray(data.models)) return [];
-    const usable = data.models
-      .filter(
-        (m) =>
-          m &&
-          typeof m.name === 'string' &&
-          m.name.startsWith('models/gemini-') &&
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes('generateContent')
-      )
-      .map((m) => m.name.replace(/^models\//, ''))
-      .filter((id) => !id.includes('embedding') && !id.includes('aqa') && !DEPRECATED_GEMINI_MODELS.includes(id));
+    if (!data || !Array.isArray(data.models)) return ALLOWED_GEMINI_MODEL_IDS;
 
-    // Prefer newest flash models at the top
-    usable.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    const availableSet = new Set(
+      data.models
+        .filter(
+          (m) =>
+            m &&
+            typeof m.name === 'string' &&
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent')
+        )
+        .map((m) => m.name.replace(/^models\//, ''))
+    );
 
-    if (usable.length && geminiModelSelect) {
+    const filtered = RECOMMENDED_GEMINI_MODELS.filter((m) => availableSet.has(m.id));
+    const listToShow = filtered.length ? filtered : RECOMMENDED_GEMINI_MODELS;
+
+    if (geminiModelSelect) {
       const current = getStoredGeminiModel();
       geminiModelSelect.innerHTML = '';
-      usable.forEach((id) => {
+      listToShow.forEach((m) => {
         const opt = document.createElement('option');
-        opt.value = id;
-        opt.textContent = id === DEFAULT_GEMINI_MODEL ? `${id} (Recommended)` : id;
+        opt.value = m.id;
+        opt.textContent = m.label;
         geminiModelSelect.appendChild(opt);
       });
-      const chosen = usable.includes(current)
-        ? current
-        : usable.find((id) => id.includes('flash')) || usable[0];
+      const chosen = listToShow.some((m) => m.id === current) ? current : listToShow[0].id;
       geminiModelSelect.value = chosen;
       try {
         localStorage.setItem(STORAGE_KEYS.geminiModel, chosen);
       } catch (e) {}
     }
-    return usable;
+
+    return listToShow.map((m) => m.id);
   } catch (e) {
-    return [];
+    return ALLOWED_GEMINI_MODEL_IDS;
   }
 }
 
@@ -2097,21 +2106,15 @@ async function sendMessageToAI(message) {
 
     let response = await callGeminiEndpoint(apiKey, model, systemPrompt, contents);
 
-    // Auto-failover if selected model is deprecated (404), overloaded (503), or rate-limited (429)
+    // Auto-failover across recommended text-chat models on 404 / 503 / 429
     if (response.status === 404 || response.status === 503 || response.status === 429) {
       const originalStatus = response.status;
       const available = await fetchAvailableGeminiModels(apiKey);
-      const staticBackups = [
-        'gemini-3.8-flash',
-        'gemini-3.7-flash',
-        'gemini-3.1-flash-lite',
-        'gemini-2.5-flash'
-      ];
       const candidates = Array.from(
-        new Set([...(available || []), ...staticBackups])
+        new Set([...(available || []), ...ALLOWED_GEMINI_MODEL_IDS])
       )
-        .filter((id) => id && id !== model && id.includes('flash'))
-        .slice(0, 3);
+        .filter((id) => id && id !== model && ALLOWED_GEMINI_MODEL_IDS.includes(id))
+        .slice(0, 4);
 
       for (const fallbackModel of candidates) {
         const retryRes = await callGeminiEndpoint(apiKey, fallbackModel, systemPrompt, contents);
