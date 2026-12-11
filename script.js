@@ -251,6 +251,7 @@ const translations = {
     'chat.invalidKeyMsg': 'กรุณากรอก Google API Key ให้ถูกต้อง (มักขึ้นต้นด้วย AIza)',
     'chat.errAuth': 'ไม่สามารถเชื่อมต่อได้: API Key ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน กรุณาตรวจสอบที่ไอคอนฟันเฟือง (⚙️)',
     'chat.errQuota': 'ใช้งานเกินโควตาที่กำหนด (429) กรุณารอสักครู่หรือเปลี่ยนโมเดลในหน้าตั้งค่า (⚙️)',
+    'chat.errBusy': 'เซิร์ฟเวอร์ Google Gemini กำลังมีผู้ใช้งานหนาแน่นชั่วคราว (503) กรุณาลองส่งใหม่อีกครั้งในอีกสักครู่ หรือเลือกโมเดลอื่นในหน้าตั้งค่า (⚙️)',
     'chat.errGeneric': 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Gemini API กรุณาตรวจสอบอินเทอร์เน็ตหรือ API Key',
     'chat.welcome':
       'สวัสดีครับ! ผมคือ CyberShield Assistant ผู้ช่วยด้านความปลอดภัยทางไซเบอร์ คุณสามารถสอบถามได้เลย หรือกดไอคอนฟันเฟือง (⚙️) เพื่อเชื่อมต่อ Google Gemini API Key ของคุณครับ'
@@ -498,6 +499,7 @@ const translations = {
     'chat.invalidKeyMsg': 'Please enter a valid Google API key (usually starts with AIza).',
     'chat.errAuth': 'Authentication failed: API key is invalid or unauthorized. Please check it in Settings (⚙️).',
     'chat.errQuota': 'Rate limit or quota exceeded (429). Please wait a moment or switch models in Settings (⚙️).',
+    'chat.errBusy': 'Google Gemini servers are temporarily experiencing high demand (503). Please try again shortly or switch to another model in Settings (⚙️).',
     'chat.errGeneric': 'Could not connect to Google Gemini API. Please verify your network or API key.',
     'chat.welcome':
       'Hello! I am CyberShield Assistant. Ask me anything about cyber security, or click the gear icon (⚙️) above to connect your Google Gemini API key.'
@@ -2095,21 +2097,36 @@ async function sendMessageToAI(message) {
 
     let response = await callGeminiEndpoint(apiKey, model, systemPrompt, contents);
 
-    // Auto-fallback if the selected model is unavailable/deprecated for this API key (HTTP 404)
-    if (response.status === 404) {
+    // Auto-failover if selected model is deprecated (404), overloaded (503), or rate-limited (429)
+    if (response.status === 404 || response.status === 503 || response.status === 429) {
+      const originalStatus = response.status;
       const available = await fetchAvailableGeminiModels(apiKey);
-      const fallbackModel =
-        (available && available.find((id) => id !== model && id.includes('flash'))) ||
-        (available && available.find((id) => id !== model)) ||
-        (model !== DEFAULT_GEMINI_MODEL ? DEFAULT_GEMINI_MODEL : null);
+      const staticBackups = [
+        'gemini-3.8-flash',
+        'gemini-3.7-flash',
+        'gemini-3.1-flash-lite',
+        'gemini-2.5-flash'
+      ];
+      const candidates = Array.from(
+        new Set([...(available || []), ...staticBackups])
+      )
+        .filter((id) => id && id !== model && id.includes('flash'))
+        .slice(0, 3);
 
-      if (fallbackModel) {
-        model = fallbackModel;
-        try {
-          localStorage.setItem(STORAGE_KEYS.geminiModel, model);
-        } catch (e) {}
-        if (geminiModelSelect) geminiModelSelect.value = model;
-        response = await callGeminiEndpoint(apiKey, model, systemPrompt, contents);
+      for (const fallbackModel of candidates) {
+        const retryRes = await callGeminiEndpoint(apiKey, fallbackModel, systemPrompt, contents);
+        if (retryRes.ok) {
+          response = retryRes;
+          model = fallbackModel;
+          if (originalStatus === 404) {
+            try {
+              localStorage.setItem(STORAGE_KEYS.geminiModel, model);
+            } catch (e) {}
+            if (geminiModelSelect) geminiModelSelect.value = model;
+          }
+          break;
+        }
+        response = retryRes;
       }
     }
 
@@ -2127,6 +2144,11 @@ async function sendMessageToAI(message) {
       }
       if (response.status === 429) {
         const err = new Error('QUOTA_ERROR');
+        err.detail = errDetail;
+        throw err;
+      }
+      if (response.status === 503) {
+        const err = new Error('BUSY_ERROR');
         err.detail = errDetail;
         throw err;
       }
@@ -2242,6 +2264,8 @@ async function handleChatSubmit(rawMessage) {
       errMsg = t('chat.errAuth');
     } else if (err && err.message === 'QUOTA_ERROR') {
       errMsg = t('chat.errQuota');
+    } else if (err && err.message === 'BUSY_ERROR') {
+      errMsg = t('chat.errBusy');
     } else if (err && err.detail) {
       errMsg = `${t('chat.errGeneric')} (${err.detail})`;
     }
