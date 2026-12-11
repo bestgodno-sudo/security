@@ -2220,6 +2220,15 @@ a {
   border-bottom-left-radius: 4px;
 }
 
+.chat-msg.bot code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
 .chat-msg.user {
   align-self: flex-end;
   background: var(--text);

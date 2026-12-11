@@ -2074,7 +2074,7 @@ async function callGeminiEndpoint(apiKey, model, systemPrompt, contents) {
       contents,
       generationConfig: {
         temperature: 0.7,
-        maxOutputTokens: 700
+        maxOutputTokens: 4096
       }
     })
   });
@@ -2087,8 +2087,8 @@ async function sendMessageToAI(message) {
   if (apiKey) {
     const systemPrompt =
       currentLang === 'en'
-        ? 'You are CyberShield Assistant, a concise, friendly, and practical Cyber Security educator and defender. Answer clearly in English (or match the user language if they ask in Thai). Give actionable defensive advice on phishing, ransomware, passwords, 2FA, Zero Trust, and incident response. Mention Thailand emergency hotlines (1441 AOC Cyber Police, ThaiCERT, 1212 OCC) when relevant to victims in Thailand. Never provide instructions for illegal hacking or exploiting targets.'
-        : 'คุณคือ CyberShield Assistant ผู้ช่วยด้านความมั่นคงปลอดภัยทางไซเบอร์ที่เป็นมิตร กระชับ และเข้าใจง่าย ตอบเป็นภาษาไทย (หรือตามภาษาที่ผู้ใช้ถาม) ให้คำแนะนำเชิงป้องกันที่ทำตามได้จริงเกี่ยวกับฟิชชิง แรนซัมแวร์ รหัสผ่าน 2FA Zero Trust และการรับมือเหตุฉุกเฉิน โดยสามารถแนะนำสายด่วนไทย เช่น 1441 (ศูนย์ AOC/ตำรวจไซเบอร์), ThaiCERT และ 1212 OCC เมื่อเกี่ยวข้อง ห้ามให้วิธีการแฮกหรือโจมตีระบบผู้อื่นโดยเด็ดขาด';
+        ? 'You are CyberShield Assistant, a clear, friendly, and thorough Cyber Security educator and defender. Answer in English (or match the user language if they ask in Thai). Give complete, well-structured, practical defensive advice with numbered steps or bullet points covering phishing, ransomware, passwords, 2FA, Zero Trust, and incident response. Mention Thailand emergency hotlines (1441 AOC Cyber Police, ThaiCERT, 1212 OCC) when relevant to victims in Thailand. Never provide instructions for illegal hacking or exploiting targets.'
+        : 'คุณคือ CyberShield Assistant ผู้ช่วยด้านความมั่นคงปลอดภัยทางไซเบอร์ที่เป็นมิตร ชัดเจน และอธิบายครบถ้วนเข้าใจง่าย ตอบเป็นภาษาไทย (หรือตามภาษาที่ผู้ใช้ถาม) โดยจัดรูปแบบเป็นข้อๆ ที่อ่านง่ายและให้คำแนะนำเชิงป้องกันที่ทำตามได้จริงเกี่ยวกับฟิชชิง แรนซัมแวร์ รหัสผ่าน 2FA Zero Trust และการรับมือเหตุฉุกเฉิน พร้อมระบุสายด่วนไทย เช่น 1441 (ศูนย์ AOC/ตำรวจไซเบอร์), ThaiCERT และ 1212 OCC เมื่อเกี่ยวข้อง ห้ามให้วิธีการแฮกหรือโจมตีระบบผู้อื่นโดยเด็ดขาด';
 
     const contents = [
       ...chatHistory.slice(-10),
@@ -2166,7 +2166,11 @@ async function sendMessageToAI(message) {
       data.candidates[0].content.parts;
 
     const replyText = Array.isArray(parts)
-      ? parts.map((p) => p.text || '').join('').trim()
+      ? parts
+          .filter((p) => p && !p.thought && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('')
+          .trim()
       : '';
 
     if (!replyText) {
@@ -2217,12 +2221,29 @@ async function sendMessageToAI(message) {
     : `[โหมดจำลอง] ขอบคุณสำหรับคำถามเรื่อง "${message}" คุณสามารถกดไอคอนฟันเฟือง (⚙️) ด้านบนหน้าต่างแชทเพื่อใส่ Google Gemini API Key และคุยกับ AI จริงได้ทันทีครับ`;
 }
 
+function formatSafeChatMarkdown(text) {
+  const escaped = String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  return escaped
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+}
+
 function appendChatMessage(text, sender, isWelcome = false) {
   if (!chatMessages) return;
   const div = document.createElement('div');
   div.className = `chat-msg ${sender}`;
   if (isWelcome) div.setAttribute('data-chat-welcome', 'true');
-  div.textContent = text;
+  if (sender === 'bot') {
+    div.innerHTML = formatSafeChatMarkdown(text);
+  } else {
+    div.textContent = text;
+  }
   chatMessages.appendChild(div);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
